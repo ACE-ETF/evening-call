@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30 16:37 KST",
+  "updated_at": "2026-11-30 17:16 KST",
   "trade_date": "2026-11-30",
   "indices": {
     "kospi": {
@@ -179,13 +179,12 @@
           "d": "11-30",
           "c": 736.55
         }
-      ],
-      "verified": "news"
+      ]
     },
     "usdkrw": {
-      "price": 1329.22,
-      "daily_pct": -1.07,
-      "weekly_pct": -1.12,
+      "price": 1326.29,
+      "daily_pct": -1.28,
+      "weekly_pct": -1.34,
       "date": "2026-11-30",
       "stale": false,
       "series": [
@@ -267,7 +266,7 @@
         },
         {
           "d": "11-30",
-          "c": 1329.22
+          "c": 1326.29
         }
       ]
     },
@@ -17052,59 +17051,59 @@
   "news": {
     "items": [
       {
-        "title": "MSCI 리밸런싱에 동시호가서 하이닉스 11% 급등…‘5천피’ 회복[마감시황]",
-        "source": "에너지경제신문",
-        "link": "https://www.ekn.kr/web/view.php?key=20261130025376734",
-        "published": "11-30 16:31",
+        "title": "[마감시황] 코스피, 외국인 2.9조원 순매수에 6.21% 급등... 5200선 회복",
+        "source": "시장경제신문",
+        "link": "https://news.google.com/articles/CBMicEFVX3lxTFBzaXR3MEY2YnZVVmdPVzM3T1k4LS1vQ1FHUXNWem96TzgySGo3bmZXT2hxU2NwRnIzRk9YdlJqQk9USm9rWC12RmVfWS1VZ05qQ2o2NEJYcTA3WnpLM2JLT2pUck9IdUNsd2pCeUo3R3k?oc=5",
+        "published": "11-30 17:04",
         "id": 1
       },
       {
-        "title": "[증시분석] 코스피 5,221 마감…외국인 1.7조 순매수, 반등 이어질까",
-        "source": "강릉뉴스",
-        "link": "https://www.gangneungnews.kr/news/articleView.html?idxno=70566",
-        "published": "11-30 16:29",
+        "title": "코스피, 6.21% 급등하며 5200선 회복...증안펀드 확대·외국인 2조8000억원대 순매수",
+        "source": "위키리크스한국",
+        "link": "https://news.google.com/articles/CBMicEFVX3lxTFBabGZLbUpJWDhfemRXLTdyN0NLczZTVnczaFoycEF4RFNmc3FYTjlQV3k2R2F4Q2Z6emFPaXJkYzdfNW5TbVllQVBCWkxKdmtVNWgyWTZWcG5fVUdtTGRYa3dEdDJIZVRMTGhVYmJGaXk?oc=5",
+        "published": "11-30 16:51",
         "id": 2
       },
       {
-        "title": "증안펀드 기대감에 코스피 6.21% 급등…5200선 회복 마감",
-        "source": "파이낸셜포스트",
-        "link": "https://www.financialpost.co.kr/news/articleView.html?idxno=304064",
-        "published": "11-30 16:25",
+        "title": "외국인 3조원 사들였다…코스피 6.21% 급등해 5221 마감",
+        "source": "https://www.theconnectmoney.com/",
+        "link": "https://news.google.com/articles/CBMiYEFVX3lxTE52U0ZoQWxlalh3ZHlaaXk2bnRRM254WklocGFRSEdFQ2NKVVA3cEhXbFNrc29hMzRkWmUwVUNCMTVGak9XRjFId1pMUlhFbHR5REJCcTI5c1oxZDhVNmRJMw?oc=5",
+        "published": "11-30 16:49",
         "id": 3
       },
       {
-        "title": "'증안펀드 기대'에 6.21% 폭등...코스피, 5220선 탈환",
-        "source": "뉴시안",
-        "link": "https://www.newsian.co.kr/news/articleView.html?idxno=102294",
-        "published": "11-30 16:23",
+        "title": "금융당국 증안펀드 가동 준비 본격화…코스피·코스닥 3일 연속 급등",
+        "source": "스페셜타임스",
+        "link": "https://news.google.com/articles/CBMickFVX3lxTE0zanphbkczWjhfc3paUHV1WWh5M3l6T3pYS0NsQmM1TzZwU3JQWHg4Zkp0R0d2endqaVVqYTFRUjFBSDBKZVk5ZWxZRnZaVTRROEh0MFVNS2pmb1lEOHJsUmVVZEg5VGpUZTdwX0M2R3JsZw?oc=5",
+        "published": "11-30 16:44",
         "id": 4
       },
       {
-        "title": "코스피, 외국인 '폭풍 매수'에 5200선 탈환...삼성전자 7%·SK하이닉스 11%↑",
-        "source": "핀포인트뉴스",
-        "link": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=509654",
-        "published": "11-30 16:22",
+        "title": "코스피 6% 급등에 환율 13원 ‘뚝’…한 달여 만에 ‘최저’",
+        "source": "이데일리",
+        "link": "https://news.google.com/articles/CBMigAFBVV95cUxPZW1ab0ltWHhtTWQ1dFVRSDRWaFdFdFZUMGFPODlWWi1vMGpvdGJUVXdYREtNZTRkUXd4VVJSLUpreHFHOXhaajhZRWZ5RGJyR1VEdUVRNW5BRkRZZ2l0TWtSakdLV3NmX2ZzVmhab2R6UEFnWWVwQVo4aGhnRmtIQQ?oc=5",
+        "published": "11-30 16:41",
         "id": 5
       },
       {
-        "title": "증안펀드 기대감·외인 매수에 코스피 6.2% 급등...11거래일 만에 5200선 탈환",
-        "source": "생생비즈플러스",
-        "link": "https://www.livebiz.today/news/articleView.html?idxno=207071",
-        "published": "11-30 16:20",
+        "title": "코스피 6.2% 급등…‘증안펀드’ 기대감 덕? 외국인 2조원 유입",
+        "source": "한겨레",
+        "link": "https://news.google.com/articles/CBMiZ0FVX3lxTFBPMmVORjhscVNlYTNYN09NWEtUcF9ScFJqNlRDN1lDdEJEeWRlUDZ3SGdKTDlPWjQ3cEQzeXh6QzRhdjcxY0JPV2ZDYjdEUFc1bHdsNnRLUE1CX2Q1dk10VFFPYzRORlU?oc=5",
+        "published": "11-30 16:41",
         "id": 6
       },
       {
-        "title": "[마감시황] 외국인 2.9조 '사자'에 코스피 5200선 돌파…삼전·닉스 불기둥",
-        "source": "신아일보",
-        "link": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5089543",
-        "published": "11-30 16:20",
+        "title": "코스피 6.21% 급등하며 5,200선 돌파…외국인 2.9조원 순매수",
+        "source": "산경투데이",
+        "link": "https://news.google.com/articles/CBMicEFVX3lxTFA3UVM1UTctUERoZHpBN01wZFJjNlFaY2o5ektTS1hTb3JOaXA0U1dlN19fbzRKUVNuSlFVS2JYbHhOOTNpcldVR2pNS0R1MFU4R1VQNFM1WGF1UW8wQzRacmN4c0o3VTY3ZXdwTEtRT1PSAXRBVV95cUxNU1JLQkJqbk5LbzI4WDVONnR1QjVoaDFVWTFZcjFacUU0Ny1RNy1ZZld6b3haNmlLSFNsa2dHdEc2VnJ5eGFGOHR6bEpBdmFCNkVyWTlRZGVKckxWYk9VVUVHUkNDWk5oVWZJWXd1Tm1OZXg0VQ?oc=5",
+        "published": "11-30 16:36",
         "id": 7
       },
       {
-        "title": "코스피, 증안펀드 확대에 급등…5,200선 회복",
-        "source": "연합뉴스TV",
-        "link": "https://www.yonhapnewstv.co.kr/news/MYH20261130162046waD",
-        "published": "11-30 16:20",
+        "title": "MSCI 리밸런싱에 동시호가서 하이닉스 11% 급등…‘5천피’ 회복[마감시황]",
+        "source": "에너지경제신문",
+        "link": "https://news.google.com/articles/CBMiY0FVX3lxTE85NGRVc2d5SEVNRXAyc2dVNTl2c0ZtbVFLX3Q1VkZTb3lYUWItM0RRU05XMnI3VHA4YVlSbW45QVhzdmh3cEsxeHozTFVlRFUwYmpzeGxhcUNhVWNNbE1WU3N1cw?oc=5",
+        "published": "11-30 16:31",
         "id": 8
       }
     ],
@@ -17767,7 +17766,7 @@
     "final": false
   },
   "as_of": {
-    "collected": "2026-11-30 16:31 KST",
+    "collected": "2026-11-30 17:15 KST",
     "index": "한국거래소 2026-11-30 종가 · 마감 기사 교차검증",
     "flow": "한국거래소 투자자별 매매 · 16:31 수집 · 잠정치 (시간외 거래 18:00까지 변동, 18:05 확정)",
     "breadth": "한국거래소 2026-11-30 종가 기준 종목 등락",
@@ -17777,236 +17776,312 @@
     "fx": "원/달러 2026-11-30 기준 (FinanceDataReader)",
     "sox": "필라델피아 반도체 2026-11-27 미국장 종가",
     "spotlight": "오늘의 지표: 해외 지표는 국내 기준일 전날 종가, 닛케이는 당일 · 평소(직전 20일 변동폭) 대비 가장 이례적인 지표 선정",
-    "news": "구글 뉴스 2026-11-30 08:00 ~ 16:31",
-    "briefing": "gemini-3.5-flash-lite · 16:31 작성"
+    "news": "구글 뉴스 2026-11-30 08:00 ~ 17:15",
+    "briefing": "gemini-3.5-flash-lite · 17:15 작성"
   },
   "ai_briefing": {
     "daily": {
-      "headline": "외국인 1.7조 원 순매수와 증안펀드 기대감에 코스피 5200선 탈환",
+      "headline": "외국인 대규모 순매수와 MSCI 리밸런싱 유입에 코스피 5200선 회복",
       "summary": [
-        "외국인 대규모 순매수와 정책 기대감 유입으로 코스피 6.21% 급등",
-        "외국인 1조 7,717억 원 순매수 주도 속 전기전자 중심 수급 집중",
-        "다음 거래일 추가 상승 모멘텀 유지 여부 및 수급 연속성 점검"
+        "외국인 순매수 유입과 증안펀드 기대감으로 코스피 6.21% 급등",
+        "외국인 1조 7,717억 원 순매수 주도 속 전기전자 업종 쏠림",
+        "외국인 수급 지속성과 지수 5200선 안착 여부 점검 필요"
       ],
       "sections": [
         {
           "key": "market",
           "title": "지수·매크로",
-          "gist": "지수 급등 및 환율 하락",
+          "gist": "코스피 6.21% 급등하며 5200선 돌파",
           "items": [
             {
               "k": "코스피",
-              "v": "5,221.17pt로 +6.21% 급등"
+              "v": "5221.17pt 마감, 전일 대비 6.21% 상승"
             },
             {
               "k": "코스닥",
-              "v": "736.55pt로 +3.89% 상승"
+              "v": "736.55pt 마감, 전일 대비 3.89% 상승"
             },
             {
               "k": "원달러",
-              "v": "1,329.22원으로 -1.07% 하락"
+              "v": "1326.29원 마감, 전일 대비 1.28% 하락"
+            },
+            {
+              "k": "시장폭",
+              "v": "코스피 상승 675개, 하락 206개 종목 기록"
             }
           ]
         },
         {
           "key": "flow",
           "title": "수급",
-          "gist": "외국인 중심 순매수 유입",
+          "gist": "외국인 대규모 순매수 유입",
           "items": [
             {
               "k": "외국인",
-              "v": "코스피 1조 7,717억 원 순매수"
+              "v": "코스피 1조 7,717억 원 순매수 기록"
             },
             {
               "k": "기관",
-              "v": "코스피 -4,761억 원 순매도"
+              "v": "코스피 4,761억 원 순매도 기록"
             },
             {
               "k": "개인",
-              "v": "코스피 -2조 1,572억 원 순매도"
+              "v": "코스피 2조 1,572억 원 순매도 기록"
+            },
+            {
+              "k": "전기전자",
+              "v": "외국인 순매수 집중 및 수급 유입"
             }
           ]
         },
         {
           "key": "sector",
           "title": "업종",
-          "gist": "전기전자 및 금융주 강세",
+          "gist": "전기전자 및 금융 업종 강세 주도",
           "items": [
             {
               "k": "전기전자",
-              "v": "+8.56% 상승으로 지수 견인"
+              "v": "지수 급등 견인하며 8.56% 상승 기록"
             },
             {
               "k": "보험",
-              "v": "+7.34% 상승 기록"
+              "v": "삼성생명 등 대형주 중심 7.34% 상승"
             },
             {
               "k": "증권",
-              "v": "+6.32% 상승 마감"
+              "v": "시장 반등 기대감에 6.32% 상승 기록"
+            },
+            {
+              "k": "기계장비",
+              "v": "외형 확대 속 4.86% 상승 마감"
             }
           ]
         },
         {
           "key": "stock",
           "title": "종목",
-          "gist": "대형 반도체 종목 집중 매수",
+          "gist": "시가총액 대형주 중심 강세 뚜렷",
           "items": [
             {
               "k": "SK하이닉스",
-              "v": "외국인 7,200억 원 순매수"
+              "v": "MSCI 리밸런싱 유입에 11.44% 급등"
             },
             {
               "k": "삼성전자",
-              "v": "외국인 5,238억 원 순매수"
+              "v": "외국인 매수세 집중되며 7.04% 상승"
+            },
+            {
+              "k": "삼성생명",
+              "v": "기관 및 외국인 매수에 11.04% 상승"
+            },
+            {
+              "k": "레인보우로보틱스",
+              "v": "코스닥 로봇 관련 매수 유입 7.91% 상승"
             }
           ]
         },
         {
           "key": "issue",
           "title": "이슈·뉴스",
-          "gist": "증안펀드 및 수급 유입 기대",
+          "gist": "외국인 수급 유입 및 정책 기대감 반영",
           "items": [
             {
-              "k": "정책기대",
-              "v": "증안펀드 기대감 확산 [3]"
+              "k": "외국인매수",
+              "v": "외국인 2조 원대 대규모 순매수 유입 [3]"
             },
             {
-              "k": "수급이벤트",
-              "v": "MSCI 리밸런싱 동시호가 매수 [1]"
+              "k": "증안펀드",
+              "v": "금융당국 증안펀드 가동 준비 기대감 반영 [4]"
+            },
+            {
+              "k": "환율하락",
+              "v": "증시 급등과 맞물려 원달러 환율 하락 [5]"
+            },
+            {
+              "k": "MSCI",
+              "v": "MSCI 리밸런싱 동시호가 물량 유입 [8]"
             }
           ]
         },
         {
           "key": "ace",
           "title": "ACE ETF",
-          "gist": "반도체 및 지수형 ETF 강세",
+          "gist": "반도체 및 대표지수 중심 상승세 시현",
           "items": [
             {
               "k": "ACE K반도체TOP2+",
-              "v": "+8.66% 상승 기록"
+              "v": "반도체 업종 강세 연동 8.66% 상승 기록"
             },
             {
               "k": "ACE 코스피",
-              "v": "+7.19% 상승 마감"
+              "v": "국내 증시 급등 흐름 반영 7.19% 상승"
+            },
+            {
+              "k": "ACE K휴머노이드",
+              "v": "로봇 및 AI 테마 연동 5.29% 상승"
+            },
+            {
+              "k": "ACE 원자력TOP10",
+              "v": "인프라 및 전력 테마 반영 5.25% 상승"
             }
           ]
         }
       ],
       "strategy": [
-        "외국인 수급 유입 지속 여부 관찰",
-        "대형 반도체 중심 상승세 확산 점검"
+        "외국인 순매수 지속성 및 5200선 지지력 확인",
+        "주도 업종 중심의 순환매 대응 유지"
       ]
     },
     "weekly": {
-      "headline": "기관과 외국인 매수세 유입에 코스피 주간 두 자리 수 상승",
+      "headline": "외국인 매수 유입과 정책 기대감에 주간 지수 강세 마감",
       "summary": [
-        "글로벌 증시 반등 흐름과 연동된 코스피 10.89% 주간 상승",
-        "기관 1조 8,321억 원 및 외국인 1조 8,310억 원 순매수 기록",
-        "주요 업종별 순환매 장세 지속 여부 확인"
+        "주간 단위 코스피 10.89% 급등하며 주요 저항선 돌파",
+        "외국인 중심의 전기전자 업종 주간 순매수 유입 지속",
+        "단기 급등에 따른 변동성 확대 가능성 대비 필요"
       ],
       "sections": [
         {
           "key": "market",
           "title": "지수·매크로",
-          "gist": "주간 지수 강한 반등",
+          "gist": "주간 단위 코스피 10.89% 급등",
           "items": [
             {
               "k": "코스피",
-              "v": "+10.89% 주간 상승률 기록"
+              "v": "주간 10.89% 상승하며 강세 흐름 시현"
             },
             {
               "k": "코스닥",
-              "v": "+15.91% 주간 상승률 기록"
+              "v": "주간 15.91% 급등하며 지수 회복세 강화"
             },
             {
               "k": "원달러",
-              "v": "-1.12% 주간 하락 기록"
+              "v": "주간 1.34% 하락하며 원화 강세 기록"
+            },
+            {
+              "k": "시장폭",
+              "v": "주간 누적 상승 종목 우세 흐름 지속"
             }
           ]
         },
         {
           "key": "flow",
           "title": "수급",
-          "gist": "기관 및 외국인 동반 매수",
+          "gist": "외국인 및 기관 주간 순매수 유입",
           "items": [
             {
               "k": "외국인",
-              "v": "코스피 1조 8,310억 원 순매수"
+              "v": "코스피 주간 1만 8,310억 원 순매수 기록"
             },
             {
               "k": "기관",
-              "v": "코스피 1조 8,321억 원 순매수"
+              "v": "코스피 주간 1만 8,321억 원 순매수 기록"
             },
             {
               "k": "개인",
-              "v": "코스피 -5조 8,044억 원 순매도"
+              "v": "코스피 주간 5만 8,044억 원 순매도 기록"
+            },
+            {
+              "k": "전기전자",
+              "v": "주간 외국인 및 기관 동반 순매수 집중"
             }
           ]
         },
         {
           "key": "sector",
           "title": "업종",
-          "gist": "증권 및 기계장비 업종 급등",
+          "gist": "증권 및 기계장비 업종 주간 강세 주도",
           "items": [
             {
               "k": "증권",
-              "v": "+24.31% 주간 상승"
+              "v": "주간 24.31% 급등하며 상승률 상위 기록"
             },
             {
               "k": "기계장비",
-              "v": "+14.60% 주간 상승"
+              "v": "주간 14.60% 상승하며 견조한 흐름 시현"
             },
             {
               "k": "IT서비스",
-              "v": "+14.35% 주간 상승"
+              "v": "주간 14.35% 상승하며 매수세 유입"
+            },
+            {
+              "k": "운송장비",
+              "v": "주간 13.41% 상승하며 대형주 반등 주도"
             }
           ]
         },
         {
           "key": "stock",
           "title": "종목",
-          "gist": "배터리 및 대형주 중심 매수",
+          "gist": "주간 대형 반도체 및 지주사 중심 수급 집중",
           "items": [
             {
-              "k": "LG에너지솔루션",
-              "v": "기관 4,927억 원 순매수"
+              "k": "SK하이닉스",
+              "v": "주간 외국인 순매수 상위 종목 기록"
             },
             {
-              "k": "SK하이닉스",
-              "v": "외국인 7,867억 원 순매수"
+              "k": "삼성전자",
+              "v": "주간 기관 및 외국인 매수세 유입"
+            },
+            {
+              "k": "LG에너지솔루션",
+              "v": "주간 기관 매수세 집중되며 반등 주도"
+            },
+            {
+              "k": "현대차",
+              "v": "주간 운송장비 업종 상승 견인"
             }
           ]
         },
         {
           "key": "issue",
           "title": "이슈·뉴스",
-          "gist": "정책 기대감 및 수급 개선",
+          "gist": "글로벌 지수 리밸런싱 및 정책 기대감 작용",
           "items": [
             {
+              "k": "지수반등",
+              "v": "외국인 대규모 유입으로 주간 급등세 시현 [1]"
+            },
+            {
               "k": "증안펀드",
-              "v": "증안펀드 기대감 확산 [8]"
+              "v": "금융당국 시장 안정화 조치 기대감 반영 [4]"
+            },
+            {
+              "k": "환율안정",
+              "v": "원화 강세 전환에 따른 외국인 수급 개선 [5]"
+            },
+            {
+              "k": "지수회복",
+              "v": "주간 단위 5200선 회복 안착 성공 [7]"
             }
           ]
         },
         {
           "key": "ace",
           "title": "ACE ETF",
-          "gist": "로봇 및 바이오 ETF 주간 강세",
+          "gist": "주간 주요 테마형 ETF 상승세 두드러짐",
           "items": [
             {
-              "k": "ACE K휴머노이드로봇산업TOP2+",
-              "v": "+26.57% 주간 상승"
+              "k": "ACE K휴머노이드",
+              "v": "주간 26.57% 급등하며 테마 수익률 상위 기록"
             },
             {
-              "k": "ACE K바이오코스닥액티브",
-              "v": "+24.17% 주간 상승"
+              "k": "ACE K바이오코스닥",
+              "v": "주간 24.17% 급등하며 바이오 강세 반영"
+            },
+            {
+              "k": "ACE 코스닥150",
+              "v": "주간 19.32% 상승하며 지수 추종 강화"
+            },
+            {
+              "k": "ACE 코리아AI전력",
+              "v": "주간 17.27% 상승하며 인프라 연동 강세"
             }
           ]
         }
       ],
       "strategy": [
-        "주간 상승 폭 확대에 따른 단기 차익실현 매물 주의",
-        "주도 업종 중심의 선별적 접근 유지"
+        "단기 급등에 따른 지수 이격 조율 가능성 염두",
+        "대형주와 주도 테마 중심의 압축 대응 필요"
       ]
     },
     "ace_picks": [
@@ -18020,7 +18095,7 @@
         "value": 140,
         "aum": 14350,
         "theme": "국내 대표지수",
-        "point": "국내 대표지수 6.63% 급등세 연동"
+        "point": "코스피 6.21% 급등 반도체 주도 지수 추종"
       },
       {
         "code": "0210A0",
@@ -18032,7 +18107,7 @@
         "value": 113,
         "aum": 3183,
         "theme": "반도체",
-        "point": "반도체 업종 강세 속 8.66% 상승"
+        "point": "SK하이닉스 등 대형주 급등 속 상대적 우위"
       },
       {
         "code": "469150",
@@ -18044,19 +18119,19 @@
         "value": 93,
         "aum": 8298,
         "theme": "반도체",
-        "point": "AI 반도체 테마 강세 추종"
+        "point": "AI 반도체 밸류체인 강세 동참 흐름"
       },
       {
-        "code": "433500",
-        "name": "ACE 원자력TOP10",
-        "d1": 5.25,
-        "w1": 14.59,
-        "m1": -15.26,
-        "price": 35415,
-        "value": 28,
-        "aum": 1452,
-        "theme": "전력·원전·인프라",
-        "point": "원자력 인프라 관련 종목 선방"
+        "code": "354500",
+        "name": "ACE 코스닥150",
+        "d1": 3.86,
+        "w1": 19.32,
+        "m1": 1.58,
+        "price": 12505,
+        "value": 58,
+        "aum": 1476,
+        "theme": "국내 대표지수",
+        "point": "코스닥 3.89% 상승 동조화 흐름 반영"
       },
       {
         "code": "494330",
@@ -18068,19 +18143,19 @@
         "value": 24,
         "aum": 1680,
         "theme": "금융·밸류업",
-        "point": "금융 및 밸류업 업종 강세 반영"
+        "point": "금융 및 밸류업 관련주 반등 수혜"
       },
       {
-        "code": "487340",
-        "name": "ACE 머니마켓액티브",
-        "d1": 0.01,
-        "w1": -4.12,
-        "m1": -3.89,
-        "price": 102365,
-        "value": 121,
-        "aum": 12247,
-        "theme": "파킹·단기금리",
-        "point": "변동성 장세 단기 파킹 수요"
+        "code": "433500",
+        "name": "ACE 원자력TOP10",
+        "d1": 5.25,
+        "w1": 14.59,
+        "m1": -15.26,
+        "price": 35415,
+        "value": 28,
+        "aum": 1452,
+        "theme": "전력·원전·인프라",
+        "point": "원자력 및 인프라 테마 견조한 흐름"
       }
     ],
     "source": "gemini",
