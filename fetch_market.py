@@ -1218,11 +1218,12 @@ def news_window(trade_date: str):
     return since, until
 
 
-def gnews_search(q: str, since, until) -> list:
-    """구글 뉴스 RSS 1회 검색 → 기간 내 기사 [{title, source, link, published, _ts}] (제목 필터는 호출 측에서)."""
+def gnews_search(q: str, since, until, retries: int = 2):
+    """구글 뉴스 RSS 1회 검색 → 기간 내 기사 [{title, source, link, published, _ts}] (제목 필터는 호출 측에서).
+    HTTP 오류(429 등)로 못 받으면 None."""
     headers = {"User-Agent": "Mozilla/5.0 (compatible; KoreaMarketRadar/1.0)"}
     res = None
-    for attempt in range(1, 3):
+    for attempt in range(1, retries + 1):
         res = requests.get(
             "https://news.google.com/rss/search",
             params={"q": f"{q} when:2d", "hl": "ko", "gl": "KR", "ceid": "KR:ko"},
@@ -1230,10 +1231,11 @@ def gnews_search(q: str, since, until) -> list:
         )
         if res.status_code == 200:
             break
-        log(f"뉴스 검색({q}) HTTP {res.status_code} (시도 {attempt}/2)")
-        time.sleep(NEWS_PAUSE * 2 * attempt)
+        log(f"뉴스 검색({q}) HTTP {res.status_code} (시도 {attempt}/{retries})")
+        if attempt < retries:
+            time.sleep(NEWS_PAUSE * 2 * attempt)
     if res is None or res.status_code != 200:
-        return []
+        return None
     out = []
     for it in ET.fromstring(res.content).iter("item"):
         title = (it.findtext("title") or "").strip()
@@ -1266,7 +1268,7 @@ def fetch_news(prev: dict, trade_date: str):
         if qi:
             time.sleep(NEWS_PAUSE)
         try:
-            for it in gnews_search(q, since, until):
+            for it in gnews_search(q, since, until) or []:
                 title = it["title"]
                 if not NEWS_MUST.search(title) or NEWS_EXCLUDE.search(title):
                     continue
@@ -1371,9 +1373,13 @@ def prepare_sector_why(si_all: dict, trade_date: str, top: int = SECTOR_WHY_TOP,
                     time.sleep(NEWS_PAUSE)
                 n_q += 1
                 try:
-                    found = gnews_search(f"{nm} 주가", since, until)
+                    found = gnews_search(f"{nm} 주가", since, until, retries=1)  # 업종 요인은 부가 기능 → 재시도 없음
                 except Exception as e:
                     log(f"업종 기사 검색 오류({nm}): {type(e).__name__}")
+                    found = []
+                if found is None:  # 429 등 → 남은 검색 중단(구글 차단 방지), 이미 받은 기사·비중 기반만 사용
+                    log("업종 기사 검색: 구글 응답 오류 → 남은 검색 중단")
+                    max_q = n_q
                     found = []
                 key_nm = norm(nm)
                 seen, keep = set(), []
@@ -1432,7 +1438,7 @@ def apply_sector_why(info: list, parsed) -> int:
         if not x or not why or OTHER_BRANDS.search(why):
             continue
         arts = {a["sid"]: a for a in x["articles"]}
-        refs = [arts[r] for r in dict.fromkeys(str(r).strip().strip("[]") for r in (it.get("refs") or [])) if r in arts][:2]
+        refs = [arts[r] for r in dict.fromkeys(str(r).strip().strip("[]") for r in (it.get("refs") or [])) if r in arts][:1]  # 기사 링크는 1건(원문 주소 변환 호출 최소화)
         if not refs:
             continue
         refs = [{k: a[k] for k in ("title", "source", "link", "published")} for a in refs]
@@ -2116,7 +2122,8 @@ def main() -> int:
         return 0
 
     # 업종 상승요인: 비중 기반은 바로, 기사 기반은 브리핑 Gemini 호출에 함께 요청 (추가 Gemini 호출 없음)
-    sector_info = guarded("업종 상승요인", lambda: prepare_sector_why(sector_indices, trade_date), lambda: [])
+    # 18:05 확정 실행은 업종 등락이 그대로라 기사 재검색 없이 17시대 결과 유지(검색 0회)
+    sector_info = guarded("업종 상승요인", lambda: prepare_sector_why(sector_indices, trade_date, max_q=0 if flows_only else SECTOR_NEWS_MAX_Q), lambda: [])
     payload["ai_briefing"] = guarded("브리핑", lambda: generate_briefing(payload, sector_info), lambda: build_rule_briefing(payload))
     sw = payload["ai_briefing"].pop("sector_why", None)
     n_news = guarded("업종 상승요인 반영", lambda: apply_sector_why(sector_info, sw), lambda: 0)
