@@ -137,6 +137,7 @@ def gemini_brief(p: dict, sector_info: list = None) -> dict:
     schema = O_({"headline": S_, "summary": A_(S_), "sections": O_({k: sec for k, _ in INTRA_SECTIONS}, []), "checkpoints": A_(S_)})
     if sw_prompt:
         schema["properties"]["sector_why"] = fm.SECTOR_WHY_SCHEMA
+        schema["required"] = list(schema["properties"])  # 선택 항목이면 대체 모델(lite)이 빼먹음(12/1 장중)
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json", "responseSchema": schema, "temperature": 0.3, "maxOutputTokens": 8192}}
     headers = {"x-goog-api-key": key, "Content-Type": "application/json"}

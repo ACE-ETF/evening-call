@@ -1426,7 +1426,11 @@ SECTOR_WHY_SCHEMA = {"type": "ARRAY", "items": {"type": "OBJECT", "properties": 
 
 def apply_sector_why(info: list, parsed) -> int:
     """Gemini sector_why를 업종 행에 반영. 근거 기사 번호가 그 업종 기사와 맞는 것만 채택. 반환: 기사 기반 건수."""
-    if not info or not isinstance(parsed, list):
+    if not info:
+        return 0
+    if not isinstance(parsed, list):
+        if any(x["articles"] for x in info):
+            log("업종 상승요인: Gemini 응답에 sector_why 없음 → 비중 기반만")
         return 0
     by = {(x["market"], norm(x["sector"])): x for x in info}
     used = []
@@ -1856,6 +1860,7 @@ def generate_briefing(p: dict, sector_info: list = None) -> dict:
                 ["ace_picks", "daily", "weekly"])
     if sw_prompt:
         schema["properties"]["sector_why"] = SECTOR_WHY_SCHEMA
+        schema["required"] = list(schema["properties"])  # 선택 항목이면 대체 모델(lite)이 빼먹음(12/1 장중)
     # 응답 구조(스키마)를 지정해 JSON이 깨지지 않게 함. 스키마를 못 받는 모델이면 스키마 없이 재시도
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
