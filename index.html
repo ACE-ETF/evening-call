@@ -202,6 +202,11 @@
   .hsub small { margin-left: 2px; font-size: 10px; }
   .hsub small::before { content: "("; } .hsub small::after { content: ")"; }
   .hsub em { font-style: normal; color: var(--text-2); font-weight: 600; }
+  .hwhy { font-size: 11.5px; color: var(--text-2); padding: 0 4px 5px; margin-top: -1px; line-height: 1.45; }
+  .hwhy .wk { display: inline-block; font-size: 10px; font-weight: 700; border-radius: 4px; padding: 0 4px; margin-right: 5px; vertical-align: 1px; }
+  .hwhy .wk.n { color: #1a1406; background: #c9a24a; }
+  .hwhy .wk.r { color: var(--muted); border: 1px solid var(--line); }
+  .hwhy a { color: var(--ace-text); font-size: 10.5px; margin-left: 5px; text-decoration: none; border-bottom: 1px dotted currentColor; }
   @media (max-width: 640px) { .hsub { white-space: normal; } }
   @media (max-width: 960px) { .hbar.cols-2 { column-count: 1; } }
 
@@ -855,7 +860,8 @@
       var label = opts.unit === "%" ? pct(v) : eok(v);
       var row = '<div class="hrow" data-tip="' + esc(r.tip || ("<b>" + esc(r.name) + "</b><br>" + label)) + '"><span class="nm">' + esc(r.name) + '</span>' +
         '<div class="track"><span class="axis"></span>' + bar + '</div><span class="vl ' + cls(v) + '">' + label + '</span></div>';
-      return r.sub ? '<div class="hgrp">' + row + '<div class="hsub">' + r.sub + '</div></div>' : row;
+      return (r.sub || r.why) ? '<div class="hgrp">' + row + (r.sub ? '<div class="hsub">' + r.sub + '</div>' : "") +
+        (r.why ? '<div class="hwhy">' + r.why + '</div>' : "") + '</div>' : row;
     }).join("") + '</div>';
   }
 
@@ -869,9 +875,19 @@
       var dtip = dv.length ? "<br><br><b>" + (r.drivers_basis ? "오늘 " : "") + "지수를 움직인 종목</b> (업종 내 시총 비중 × 등락률)<br>" + dv.map(function (x) {
         return esc(x.name) + " " + pct(x.ret) + " · 비중 " + x.w + "% · 기여 " + (x.c > 0 ? "+" : "") + x.c.toFixed(2) + "%p";
       }).join("<br>") : "";
-      return { name: r.name, v: r.pct, sub: sub, tip: "<b>" + esc(r.name) + "</b><br>" + modeLabel() + " " + pct(r.pct) + (r.value ? "<br>거래대금 " + Math.round(r.value).toLocaleString("ko-KR") + "억 원" : "") + dtip };
+      var w = S.mode === "daily" && r.why && r.why.text ? r.why : null;
+      var why = "", wtip = "";
+      if (w) {
+        var news = w.basis === "news";
+        var refs = (w.refs || []).filter(function (a) { return /^https?:\/\//.test(a.link || ""); });
+        why = '<span class="wk ' + (news ? "n" : "r") + '">' + (news ? "요인" : "비중") + '</span>' + esc(w.text) + refs.map(function (a, i) {
+          return '<a href="' + esc(a.link) + '" target="_blank" rel="noopener" data-tip="' + esc("<b>" + esc(a.source) + "</b> " + esc(a.published) + "<br>" + esc(a.title)) + '">기사' + (refs.length > 1 ? i + 1 : "") + '</a>';
+        }).join("");
+        wtip = "<br><br><b>" + (news ? "상승요인 (기사 근거)" : "비중 기반 요인") + "</b><br>" + esc(w.text) + (news && w.rule ? "<br>비중 기반: " + esc(w.rule) : "");
+      }
+      return { name: r.name, v: r.pct, sub: sub, why: why, tip: "<b>" + esc(r.name) + "</b><br>" + modeLabel() + " " + pct(r.pct) + (r.value ? "<br>거래대금 " + Math.round(r.value).toLocaleString("ko-KR") + "억 원" : "") + wtip + dtip };
     });
-    return '<div class="card"><div class="card-h"><h2>업종지수 수익률<span class="sub">' + modeLabel() + ' · 높은 순 · 아래 줄: 지수를 움직인 종목(괄호 업종 내 시총 비중)</span>' + staleBadge(si) + '</h2>' +
+    return '<div class="card"><div class="card-h"><h2>업종지수 수익률<span class="sub">' + modeLabel() +  ' · 높은 순 · 아래 줄: 지수를 움직인 종목(괄호 업종 내 시총 비중)' + (S.mode === "daily" ? ' · <b style="color:#c9a24a">요인</b>=기사 근거, 비중=기여도 기준' : "") + '</span>' + staleBadge(si) + '</h2>' +
       seg("siMkt", [["kospi", "코스피"], ["kosdaq", "코스닥"]], S.siMkt, true) + '</div>' + asOf("sector") + siBody(rows) + '</div>';
   }
   function siBody(rows) {

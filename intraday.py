@@ -4,7 +4,7 @@
 - 실행: 평일 09:30~15:20 사이에만 (그 외 시간은 아무것도 하지 않음)
 - KRX 호출 약 11회: 지수 2 + 시장 수급 2 + 업종(분류·업종지수, 일간만) 4 + 종목 시세 2 + ETF 시세 1
   (업종별·종목별 투자자 순매수는 KRX가 장중에 제공하지 않아 생략)
-- 구글 뉴스 3회, Gemini 1회
+- 구글 뉴스 3회 + 업종 상승요인용 대표 종목 검색 최대 5회, Gemini 1회
 - 기록(history/)에는 저장하지 않음. 장중 값은 모두 잠정치.
 """
 import json
@@ -107,8 +107,12 @@ def rule_brief(p: dict) -> dict:
     return {"headline": head, "summary": summary, "sections": [], "checkpoints": [], "source": "rule"}
 
 
-def gemini_brief(p: dict) -> dict:
+INTRA_WHY_TOP, INTRA_WHY_BOTTOM, INTRA_WHY_MAX_Q = 3, 2, 5  # 장중은 업종·검색 수를 줄임
+
+
+def gemini_brief(p: dict, sector_info: list = None) -> dict:
     fallback = rule_brief(p)
+    sw_prompt = fm.sector_why_prompt(sector_info)
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
         return fallback
@@ -125,11 +129,14 @@ def gemini_brief(p: dict) -> dict:
         "- 수급 단위 억 원, 1만억 이상은 조 단위. 지수는 5,100.50pt 형식. 투자 권유 표현 금지. 특정 운용사 상품명 언급 금지.\n"
         '반드시 JSON으로만: {"headline":"...","summary":["..."],"sections":{"market":{...},"flow":{...},"sector":{...},"issue":{...}},"checkpoints":["..."]}\n\n'
         f"[데이터]\n{json.dumps(slim(p), ensure_ascii=False)}\n\n[기사]\n" + ("\n".join(news) if news else "(없음)")
+        + (sw_prompt + "\n- 장중 기사 기준이므로 why는 '~ 기대', '~ 소식'처럼 잠정 표현." if sw_prompt else "")
     )
     S_, A_ = {"type": "STRING"}, (lambda it: {"type": "ARRAY", "items": it})
     O_ = lambda props, req=None: {"type": "OBJECT", "properties": props, "required": req if req is not None else list(props)}
     sec = O_({"gist": S_, "items": A_(O_({"k": S_, "v": S_}))})
     schema = O_({"headline": S_, "summary": A_(S_), "sections": O_({k: sec for k, _ in INTRA_SECTIONS}, []), "checkpoints": A_(S_)})
+    if sw_prompt:
+        schema["properties"]["sector_why"] = fm.SECTOR_WHY_SCHEMA
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json", "responseSchema": schema, "temperature": 0.3, "maxOutputTokens": 8192}}
     headers = {"x-goog-api-key": key, "Content-Type": "application/json"}
@@ -154,6 +161,7 @@ def gemini_brief(p: dict) -> dict:
                 raise ValueError("형식 불충분")
             out["checkpoints"] = out.pop("strategy")
             out["source"], out["model"] = "gemini", model
+            out["sector_why"] = parsed.get("sector_why") if sw_prompt else None
             log(f"Gemini 장중 브리핑 완료 ({model})")
             return out
         except Exception as e:
@@ -223,7 +231,9 @@ def main() -> int:
         },
     }
     payload["themes_list"] = payload["themes"]["daily"]
-    brief = guarded("브리핑", lambda: gemini_brief(payload), rule_brief(payload))
+    sector_info = guarded("업종 상승요인", lambda: fm.prepare_sector_why(si, today, INTRA_WHY_TOP, INTRA_WHY_BOTTOM, INTRA_WHY_MAX_Q), [])
+    brief = guarded("브리핑", lambda: gemini_brief(payload, sector_info), rule_brief(payload))
+    guarded("업종 상승요인 반영", lambda: fm.apply_sector_why(sector_info, brief.pop("sector_why", None)), 0)
     payload.pop("themes_list")
     payload["as_of"]["briefing"] = f"{brief.get('model') or '규칙 기반'} · {hm} 작성"
     payload["ai_briefing"] = {"daily": {k: brief.get(k) for k in ("headline", "summary", "sections")} | {"strategy": brief.get("checkpoints") or []},

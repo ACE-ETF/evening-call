@@ -1210,55 +1210,71 @@ NEWS_MUST = re.compile(r"(코스피|코스닥|증시|국내\s?증시|외국인|�
 NEWS_EXCLUDE = re.compile(r"(베트남|미국\s?증시|뉴욕|일본|중국|홍콩|코인|비트코인)")
 
 
-def fetch_news(prev: dict, trade_date: str):
-    """기준 거래일 장 시작(08:00) ~ 다음 거래일 개장(09:00) 사이 기사만 사용."""
-    headers = {"User-Agent": "Mozilla/5.0 (compatible; KoreaMarketRadar/1.0)"}
-    items, seen = [], set()
+def news_window(trade_date: str):
+    """기준 거래일 장 시작(08:00) ~ 다음 거래일 개장(09:00, 당일이면 지금)."""
     since = datetime.strptime(trade_date, "%Y-%m-%d").replace(hour=8, tzinfo=KST)
     today = now_kst()
     until = today.replace(hour=9, minute=0, second=0, microsecond=0) if today.strftime("%Y-%m-%d") > trade_date else today
+    return since, until
+
+
+def gnews_search(q: str, since, until) -> list:
+    """구글 뉴스 RSS 1회 검색 → 기간 내 기사 [{title, source, link, published, _ts}] (제목 필터는 호출 측에서)."""
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; KoreaMarketRadar/1.0)"}
+    res = None
+    for attempt in range(1, 3):
+        res = requests.get(
+            "https://news.google.com/rss/search",
+            params={"q": f"{q} when:2d", "hl": "ko", "gl": "KR", "ceid": "KR:ko"},
+            headers=headers, timeout=15,
+        )
+        if res.status_code == 200:
+            break
+        log(f"뉴스 검색({q}) HTTP {res.status_code} (시도 {attempt}/2)")
+        time.sleep(NEWS_PAUSE * 2 * attempt)
+    if res is None or res.status_code != 200:
+        return []
+    out = []
+    for it in ET.fromstring(res.content).iter("item"):
+        title = (it.findtext("title") or "").strip()
+        link = (it.findtext("link") or "").strip()
+        source = (it.findtext("source") or "").strip()
+        pub = it.findtext("pubDate")
+        try:
+            pub_dt = parsedate_to_datetime(pub).astimezone(KST) if pub else None
+        except Exception:
+            pub_dt = None
+        if pub_dt and (pub_dt < since or pub_dt > until):
+            continue
+        if source and title.endswith(f" - {source}"):
+            title = title[: -len(f" - {source}")]
+        if not title:
+            continue
+        out.append({
+            "title": title, "source": source, "link": link,
+            "published": pub_dt.strftime("%m-%d %H:%M") if pub_dt else "",
+            "_ts": pub_dt.timestamp() if pub_dt else 0,
+        })
+    return out
+
+
+def fetch_news(prev: dict, trade_date: str):
+    """기준 거래일 장 시작(08:00) ~ 다음 거래일 개장(09:00) 사이 기사만 사용."""
+    items, seen = [], set()
+    since, until = news_window(trade_date)
     for qi, q in enumerate(NEWS_QUERIES):
         if qi:
             time.sleep(NEWS_PAUSE)
         try:
-            res = None
-            for attempt in range(1, 3):
-                res = requests.get(
-                    "https://news.google.com/rss/search",
-                    params={"q": f"{q} when:2d", "hl": "ko", "gl": "KR", "ceid": "KR:ko"},
-                    headers=headers, timeout=15,
-                )
-                if res.status_code == 200:
-                    break
-                log(f"뉴스 검색({q}) HTTP {res.status_code} (시도 {attempt}/2)")
-                time.sleep(NEWS_PAUSE * 2 * attempt)
-            if res is None or res.status_code != 200:
-                continue
-            root = ET.fromstring(res.content)
-            for it in root.iter("item"):
-                title = (it.findtext("title") or "").strip()
-                link = (it.findtext("link") or "").strip()
-                source = (it.findtext("source") or "").strip()
-                pub = it.findtext("pubDate")
-                try:
-                    pub_dt = parsedate_to_datetime(pub).astimezone(KST) if pub else None
-                except Exception:
-                    pub_dt = None
-                if pub_dt and (pub_dt < since or pub_dt > until):
-                    continue
-                if source and title.endswith(f" - {source}"):
-                    title = title[: -len(f" - {source}")]
+            for it in gnews_search(q, since, until):
+                title = it["title"]
                 if not NEWS_MUST.search(title) or NEWS_EXCLUDE.search(title):
                     continue
                 key = norm(title)[:40]
-                if not title or key in seen:
+                if key in seen:
                     continue
                 seen.add(key)
-                items.append({
-                    "title": title, "source": source, "link": link,
-                    "published": pub_dt.strftime("%m-%d %H:%M") if pub_dt else "",
-                    "_ts": pub_dt.timestamp() if pub_dt else 0,
-                })
+                items.append(it)
         except Exception as e:
             log(f"뉴스 수집 오류({q}): {type(e).__name__}")
     if not items:
@@ -1294,6 +1310,159 @@ def resolve_news_links(items):
             it["link"] = r["decoded_url"]
             ok += 1
     log(f"기사 원문 주소 변환 {ok}/{len(items)}건")
+
+
+# ---------------------------------------------------------------------------
+# 업종 상승요인: 상위·하위 업종에만 '왜 움직였나' 한 줄
+#  1) 비중 기반(항상): 기여도로 '○○ 단독 견인' / '○○·△△ 주도' / '업종 전반 강세'
+#  2) 기사 기반(있을 때만): 대표 종목 기사 제목 → Gemini가 근거 [S번호] 붙여 한 줄, 근거 없으면 1)로
+# ---------------------------------------------------------------------------
+SECTOR_WHY_TOP, SECTOR_WHY_BOTTOM = 5, 3   # 시장별 상승 상위·하락 하위 업종 수
+SECTOR_NEWS_MAX_Q = 8                      # 실행당 대표 종목 뉴스 검색 최대 횟수(구글 429 방지)
+SECTOR_NEWS_PER = 3                        # 업종당 Gemini에 넘길 기사 수
+
+
+def why_targets(si_all: dict, top: int = SECTOR_WHY_TOP, bottom: int = SECTOR_WHY_BOTTOM) -> list:
+    """[(시장키, 업종 행)] — 오른 업종 상위 top개 + 내린 업종 하위 bottom개 (보합·반대 방향은 제외)."""
+    out = []
+    for key, _ in MARKETS:
+        d = ((si_all or {}).get(key) or {}).get("daily") or []
+        ups = [r for r in d if (r.get("pct") or 0) > 0][:top]
+        downs = [r for r in d if (r.get("pct") or 0) < 0][-bottom:] if bottom else []
+        out += [(key, r) for r in ups + downs]
+    return out
+
+
+def rule_why(row: dict) -> str:
+    """기여도(업종 내 시총 비중 × 등락률)로 쏠림 판단. 상위 종목 기여가 업종 등락의 60% 이상이면 그 종목이 설명."""
+    dv, pct = row.get("drivers") or [], row.get("pct") or 0
+    if not dv or abs(pct) < 0.3:
+        return ""
+    up, a = pct > 0, abs(pct)
+    c1 = dv[0]["c"]
+    if abs(c1) >= a * 0.6:
+        return f"{dv[0]['name']} {'단독 견인' if up else '단독 부담'} · 기여 {c1:+.1f}%p"
+    if len(dv) > 1 and abs(c1 + dv[1]["c"]) >= a * 0.6:
+        return f"{dv[0]['name']}·{dv[1]['name']} {'주도' if up else '부담'} · 기여 {c1 + dv[1]['c']:+.1f}%p"
+    return f"특정 종목 쏠림 없이 업종 전반 {'강세' if up else '약세'}"
+
+
+def prepare_sector_why(si_all: dict, trade_date: str, top: int = SECTOR_WHY_TOP, bottom: int = SECTOR_WHY_BOTTOM,
+                       max_q: int = SECTOR_NEWS_MAX_Q) -> list:
+    """대상 업종에 비중 기반 이유를 붙이고, 대표 종목 기사를 모아 Gemini 입력용 목록을 반환.
+    반환: [{"market","sector","pct","drivers","rule","articles":[{sid,title,source,link,published}]}]"""
+    targets = why_targets(si_all, top, bottom)
+    for _, row in targets:
+        rw = rule_why(row)
+        row["why"] = {"text": rw, "basis": "rule"} if rw else None
+        if not rw:
+            row.pop("why")
+    since, until = news_window(trade_date)
+    cache, n_q, sid = {}, 0, 0
+    info = []
+    # 많이 움직인 업종부터 기사 검색 (검색 횟수 상한 내에서)
+    for key, row in sorted(targets, key=lambda t: -abs(t[1].get("pct") or 0)):
+        dv = row.get("drivers") or []
+        arts = []
+        if dv:
+            nm = dv[0]["name"]
+            if nm not in cache and n_q < max_q:
+                if n_q:
+                    time.sleep(NEWS_PAUSE)
+                n_q += 1
+                try:
+                    found = gnews_search(f"{nm} 주가", since, until)
+                except Exception as e:
+                    log(f"업종 기사 검색 오류({nm}): {type(e).__name__}")
+                    found = []
+                key_nm = norm(nm)
+                seen, keep = set(), []
+                for it in sorted(found, key=lambda x: -x["_ts"]):
+                    k40 = norm(it["title"])[:40]
+                    if key_nm in norm(it["title"]) and k40 not in seen and not NEWS_EXCLUDE.search(it["title"]):
+                        seen.add(k40)
+                        keep.append({k: it[k] for k in ("title", "source", "link", "published")})
+                cache[nm] = keep[:SECTOR_NEWS_PER]
+            for a in cache.get(nm) or []:
+                sid += 1
+                arts.append(dict(a, sid=f"S{sid}"))
+        info.append({"market": key, "sector": row["name"], "pct": row["pct"], "drivers": dv,
+                     "rule": (row.get("why") or {}).get("text", ""), "articles": arts, "_row": row})
+    log(f"업종 상승요인: 대상 {len(targets)}개 업종 · 대표 종목 기사 검색 {n_q}회 · 기사 {sid}건")
+    return info
+
+
+def sector_why_prompt(info: list) -> str:
+    """Gemini 프롬프트에 덧붙일 지시문 + 입력. 기사가 하나도 없으면 빈 문자열(→ 비중 기반만)."""
+    if not info or not any(x["articles"] for x in info):
+        return ""
+    mk = {"kospi": "코스피", "kosdaq": "코스닥"}
+    lines = []
+    for x in info:
+        drv = ", ".join(f"{d['name']} {d['ret']:+.2f}%(비중 {d['w']}%, 기여 {d['c']:+.2f}%p)" for d in x["drivers"])
+        lines.append(f"- {x['market']} | {x['sector']} | {x['pct']:+.2f}% | 움직인 종목: {drv or '-'}")
+        lines += [f"    [{a['sid']}] {a['title']} ({a['source']}, {a['published']})" for a in x["articles"]]
+    return (
+        "\n\n[업종 상승요인] 아래 업종마다 '왜 움직였나'를 작성해 응답 JSON 최상위 \"sector_why\" 배열에 추가 "
+        f"(시장 키: {', '.join(f'{k}={v}' for k, v in mk.items())}).\n"
+        "- 각 항목 {\"market\": 시장 키, \"sector\": 업종명 그대로, \"why\": 원인 한 줄, \"refs\": [근거 기사 번호]}.\n"
+        "- why: 25자 내외 명사형(예: '증안펀드 확대에 거래대금 회복 기대', 'HBM 수주 기대에 장비주 동반 강세'). 업종명·등락률 반복 금지.\n"
+        "- 원인은 그 업종 아래 [S번호] 기사 제목에서 확인되는 것만. refs에 근거 번호(S1 형식) 1~2개 필수.\n"
+        "- 기사로 원인이 확인되지 않으면 why는 빈 문자열, refs는 빈 배열. 추측·일반론('투자심리 개선' 등 근거 없는 말) 금지.\n"
+        + "\n".join(lines)
+    )
+
+
+SECTOR_WHY_SCHEMA = {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
+    "market": {"type": "STRING"}, "sector": {"type": "STRING"}, "why": {"type": "STRING"},
+    "refs": {"type": "ARRAY", "items": {"type": "STRING"}}}, "required": ["market", "sector", "why", "refs"]}}
+
+
+def apply_sector_why(info: list, parsed) -> int:
+    """Gemini sector_why를 업종 행에 반영. 근거 기사 번호가 그 업종 기사와 맞는 것만 채택. 반환: 기사 기반 건수."""
+    if not info or not isinstance(parsed, list):
+        return 0
+    by = {(x["market"], norm(x["sector"])): x for x in info}
+    used = []
+    for it in parsed:
+        if not isinstance(it, dict):
+            continue
+        x = by.get((str(it.get("market", "")).strip(), norm(str(it.get("sector", "")))))
+        why = noun_ending(str(it.get("why", "")).strip())
+        if not x or not why or OTHER_BRANDS.search(why):
+            continue
+        arts = {a["sid"]: a for a in x["articles"]}
+        refs = [arts[r] for r in dict.fromkeys(str(r).strip().strip("[]") for r in (it.get("refs") or [])) if r in arts][:2]
+        if not refs:
+            continue
+        refs = [{k: a[k] for k in ("title", "source", "link", "published")} for a in refs]
+        x["_row"]["why"] = {"text": why, "basis": "news", "rule": x["rule"], "refs": refs}
+        used += refs
+    if used:
+        try:
+            resolve_news_links(used)
+        except Exception as e:
+            log(f"업종 기사 주소 변환 실패(무시): {type(e).__name__}")
+    n = sum(1 for x in info if (x["_row"].get("why") or {}).get("basis") == "news")
+    log(f"업종 상승요인: 기사 근거 {n}개 업종 / 대상 {len(info)}개")
+    return n
+
+
+def carry_news_why(si_all: dict, prev_si: dict) -> int:
+    """이번 실행에서 기사 근거를 못 만들었을 때, 같은 거래일 이전 결과의 기사 근거 이유를 유지."""
+    prev_map = {}
+    for key, _ in MARKETS:
+        for r in ((prev_si or {}).get(key) or {}).get("daily") or []:
+            if (r.get("why") or {}).get("basis") == "news":
+                prev_map[(key, norm(r["name"]))] = r["why"]
+    n = 0
+    for key, _ in MARKETS:
+        for r in ((si_all or {}).get(key) or {}).get("daily") or []:
+            w = prev_map.get((key, norm(r["name"])))
+            if w and (r.get("why") or {}).get("basis") != "news":
+                r["why"] = w
+                n += 1
+    return n
 
 
 # ---------------------------------------------------------------------------
@@ -1618,8 +1787,9 @@ def clean_list(v, n):
     return [str(x).strip() for x in v if str(x).strip()][:n]
 
 
-def generate_briefing(p: dict) -> dict:
+def generate_briefing(p: dict, sector_info: list = None) -> dict:
     fallback = build_rule_briefing(p)
+    sw_prompt = sector_why_prompt(sector_info)
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         log("GEMINI_API_KEY 없음 → 규칙 기반 브리핑 사용")
@@ -1669,13 +1839,17 @@ def generate_briefing(p: dict) -> dict:
         "[기사 헤드라인]\n" + ("\n".join(news) if news else "(없음)") + "\n\n"
         "[ACE 후보] (code, 상품명, 테마, 1D, 1W, 1M, AUM억)\n" +
         "\n".join(f"{x['code']}, {x['name']}, {x['theme']}, {x.get('d1')}, {x.get('w1')}, {x.get('m1')}, {x.get('aum')}" for x in picks_pool(p))
+        + sw_prompt
     )
     S_, A_, O_ = {"type": "STRING"}, (lambda it: {"type": "ARRAY", "items": it}), (lambda props, req=None: {"type": "OBJECT", "properties": props, "required": req or list(props)})
     sec_schema = O_({"gist": S_, "items": A_(O_({"k": S_, "v": S_}))})
     brief_schema = O_({"headline": S_, "summary": A_(S_),
                        "sections": O_({k: sec_schema for k, _ in BRIEF_SECTIONS}, []),
                        "strategy": A_(S_)})
-    schema = O_({"ace_picks": A_(O_({"code": S_, "point": S_})), "daily": brief_schema, "weekly": brief_schema})
+    schema = O_({"ace_picks": A_(O_({"code": S_, "point": S_})), "daily": brief_schema, "weekly": brief_schema},
+                ["ace_picks", "daily", "weekly"])
+    if sw_prompt:
+        schema["properties"]["sector_why"] = SECTOR_WHY_SCHEMA
     # 응답 구조(스키마)를 지정해 JSON이 깨지지 않게 함. 스키마를 못 받는 모델이면 스키마 없이 재시도
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
@@ -1741,6 +1915,7 @@ def generate_briefing(p: dict) -> dict:
                         if not OTHER_BRANDS.search(point):
                             gp.append(dict(pool[str(it["code"])], point=point))
                 out["ace_picks"] = gp[:6] if len(gp) >= 4 else fallback.get("ace_picks", [])
+                out["sector_why"] = parsed.get("sector_why") if sw_prompt else None
                 out["source"] = "gemini"
                 out["model"] = model
                 log(f"Gemini 브리핑 생성 완료 ({model})")
@@ -1940,7 +2115,15 @@ def main() -> int:
         log(f"이번 수집 결과가 기존보다 나쁨(이전값 {len(prev_stale)}→{len(stale)}개) → 기존 data.json 유지 (강제 실행이어도 동일)")
         return 0
 
-    payload["ai_briefing"] = guarded("브리핑", lambda: generate_briefing(payload), lambda: build_rule_briefing(payload))
+    # 업종 상승요인: 비중 기반은 바로, 기사 기반은 브리핑 Gemini 호출에 함께 요청 (추가 Gemini 호출 없음)
+    sector_info = guarded("업종 상승요인", lambda: prepare_sector_why(sector_indices, trade_date), lambda: [])
+    payload["ai_briefing"] = guarded("브리핑", lambda: generate_briefing(payload, sector_info), lambda: build_rule_briefing(payload))
+    sw = payload["ai_briefing"].pop("sector_why", None)
+    n_news = guarded("업종 상승요인 반영", lambda: apply_sector_why(sector_info, sw), lambda: 0)
+    if not n_news and prev_trade_date == trade_date:
+        kept = carry_news_why(sector_indices, prev.get("sector_indices"))
+        if kept:
+            log(f"업종 상승요인: 기사 근거 생성 없음 → 같은 거래일 이전 결과 {kept}건 유지")
     pb = prev.get("ai_briefing") or {}
     if payload["ai_briefing"].get("source") != "gemini" and prev_trade_date == trade_date and pb.get("source") == "gemini":
         # 같은 거래일에 이미 Gemini 브리핑이 있으면 규칙 기반으로 덮지 않고 유지 (다음 실행에서 재시도)
