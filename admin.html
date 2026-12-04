@@ -76,7 +76,7 @@
   // 화면 가림용 간단 잠금 (데이터 자체는 공개 저장소에 있음)
   var PW_HASH = "9115e524bf932208284eb9437212e1df77487fd4abfd363110e995e5b4c0afe5";
   var root = document.getElementById("root"), tip = document.getElementById("tip");
-  var IDX = [], FLOW_MKT = "kospi", THEME_N = 20;
+  var IDX = [], INTRA = {}, FLOW_MKT = "kospi", THEME_N = 20;
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function num(v) { var n = Number(v); return isFinite(n) ? n : null; }
@@ -101,9 +101,13 @@
 
   function load() {
     root.innerHTML = '<div class="meta">불러오는 중…</div>';
-    fetch("./history/index.json?t=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (j) { IDX = (j || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }); render(); })
+    function get(u) { return fetch(u + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }); }
+    Promise.all([get("./history/index.json"), get("./history/intra/index.json").catch(function () { return []; })])
+      .then(function (r) {
+        IDX = (r[0] || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+        INTRA = {}; (Array.isArray(r[1]) ? r[1] : []).forEach(function (x) { if (x && x.date) INTRA[x.date] = x; });
+        render();
+      })
       .catch(function (e) { root.innerHTML = '<div class="card">기록을 불러오지 못했습니다 (' + esc(e.message) + ')</div>'; });
   }
 
@@ -138,7 +142,7 @@
     h += flowCard();
     h += '<div class="grid2" style="margin-top:14px">' + themeCard() + idxCard() + '</div>';
     h += dailyTable();
-    h += '<div class="note">· 일자별 보기는 그날 마지막 저장본(history/날짜.json)을 공개 대시보드 화면으로 보여줌 · 장중 리포트는 기록하지 않음<br>· 잠금은 화면 가림용이며 기록 파일 자체는 공개 저장소에 있음</div>';
+    h += '<div class="note">· 일자별 보기는 그날 마지막 저장본을 공개 대시보드 화면으로 보여줌 · 마감은 history/날짜.json, 장중은 history/intra/날짜.json(같은 날 여러 번 실행 시 마지막 실행본, 11/24부터)<br>· 잠금은 화면 가림용이며 기록 파일 자체는 공개 저장소에 있음</div>';
     root.innerHTML = h;
     bind();
   }
@@ -232,11 +236,25 @@
   }
 
   // ---------- 일자별 ----------
+  function intraCell(d) {
+    var t = INTRA[d];
+    if (!t) return '<td class="l flat">-</td>';
+    return '<td class="l"><a href="./?d=' + esc(d) + '#intra" target="_blank" rel="noopener" title="' + esc(t.headline || "") + '">' + esc(t.as_of_time || "장중") + '</a> <span class="' + cls(t.kospi_pct) + '">' + pct(num(t.kospi_pct)) + '</span></td>';
+  }
   function dailyTable() {
-    var rows = IDX.slice().reverse().map(function (x) {
+    var byDate = {}; IDX.forEach(function (x) { byDate[x.date] = x; });
+    var dates = Object.keys(byDate).concat(Object.keys(INTRA).filter(function (d) { return !byDate[d]; })).sort().reverse();
+    var rows = dates.map(function (d) {
+      var x = byDate[d];
+      if (!x) {  // 장중 기록만 있는 날 (마감 리포트 전)
+        var t = INTRA[d];
+        return '<tr><td class="l"><b>' + esc(d) + '</b></td>' + intraCell(d) + '<td class="flat">-</td><td class="flat">-</td><td class="flat">-</td><td class="flat">-</td>' +
+          '<td><span class="pill mute">마감 전</span></td><td class="l"></td><td class="flat">' + esc(String(t.updated_at || "").replace(/^\d{4}-/, "").replace(" KST", "")) + '</td><td class="l"></td>' +
+          '<td class="hl">' + esc(t.headline || "") + '</td></tr>';
+      }
       var is = issues(x);
       var st = x.final === true ? '<span class="pill ok">확정</span>' : '<span class="pill warn">잠정</span>';
-      return '<tr><td class="l"><a href="./?d=' + esc(x.date) + '" target="_blank" rel="noopener"><b>' + esc(x.date) + '</b></a></td>' +
+      return '<tr><td class="l"><a href="./?d=' + esc(x.date) + '#close" target="_blank" rel="noopener"><b>' + esc(x.date) + '</b></a></td>' + intraCell(x.date) +
         '<td class="' + cls(x.kospi_pct) + '">' + pct(num(x.kospi_pct)) + '</td>' +
         '<td class="' + cls(x.foreign) + '">' + eok(num(x.foreign)) + '</td><td class="' + cls(x.inst) + '">' + eok(num(x.inst)) + '</td><td class="' + cls(x.retail) + '">' + eok(num(x.retail)) + '</td>' +
         '<td>' + st + '</td><td class="l">' + (x.brief_src === "gemini" ? '<span class="pill mute">' + esc((x.brief_model || "gemini").replace("gemini-", "")) + '</span>' : '<span class="pill warn">규칙</span>') +
@@ -245,8 +263,8 @@
         '<td class="l">' + is.map(function (i) { return '<span class="pill ' + i[0] + '">' + esc(i[1]) + '</span>'; }).join(" ") + '</td>' +
         '<td class="hl">' + esc(x.headline || "") + '</td></tr>';
     }).join("");
-    return '<div class="card"><h2>일자별 기록</h2><div class="sub">날짜를 누르면 그날 리포트를 새 창으로 · 수급은 코스피 기준</div>' +
-      '<div class="tbl-wrap"><table><thead><tr><th class="l">일자</th><th>코스피</th><th>외국인</th><th>기관</th><th>개인</th><th>수급</th><th class="l">브리핑</th><th>최종 갱신</th><th class="l">점검</th><th class="l">결론</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>';
+    return '<div class="card"><h2>일자별 기록</h2><div class="sub">날짜를 누르면 그날 마감 리포트, 장중 시각을 누르면 그날 장중 리포트를 새 창으로 · 수급은 코스피 기준</div>' +
+      '<div class="tbl-wrap"><table><thead><tr><th class="l">일자</th><th class="l">장중</th><th>코스피</th><th>외국인</th><th>기관</th><th>개인</th><th>수급</th><th class="l">브리핑</th><th>최종 갱신</th><th class="l">점검</th><th class="l">결론</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>';
   }
 
   function bind() {

@@ -5,7 +5,9 @@
 - KRX 호출 약 11회: 지수 2 + 시장 수급 2 + 업종(분류·업종지수, 일간만) 4 + 종목 시세 2 + ETF 시세 1
   (업종별·종목별 투자자 순매수는 KRX가 장중에 제공하지 않아 생략)
 - 구글 뉴스 3회 + 업종 상승요인용 대표 종목 검색 최대 5회, Gemini 1회
-- 기록(history/)에는 저장하지 않음. 장중 값은 모두 잠정치.
+- intraday.json은 매번 덮어쓰고, 같은 내용을 history/intra/YYYY-MM-DD.json에도 보관
+  (같은 날 여러 번 실행하면 마지막 실행본). 목록은 history/intra/index.json. 마감 기록(history/index.json)과 분리.
+- 장중 값은 모두 잠정치.
 """
 import json
 import os
@@ -19,12 +21,44 @@ import requests
 import fetch_market as fm
 
 OUT_PATH = "intraday.json"
+INTRA_HIST_DIR = os.path.join("history", "intra")
 INTRA_NEWS_QUERIES = ["코스피 장중", "코스피 오전 외국인", "코스닥 장중"]
 INTRA_SECTIONS = [("market", "지수·시장"), ("flow", "수급"), ("sector", "업종·테마"), ("issue", "이슈")]
 
 
 def log(msg):
     fm.log(f"[장중] {msg}")
+
+
+def archive_intra(payload: dict):
+    """history/intra/YYYY-MM-DD.json 보관 + history/intra/index.json 목록 갱신 (같은 날은 마지막 실행본으로 덮어씀)."""
+    os.makedirs(INTRA_HIST_DIR, exist_ok=True)
+    d = payload["trade_date"]
+    fm.atomic_write_json(os.path.join(INTRA_HIST_DIR, f"{d}.json"), payload)
+    idx_path = os.path.join(INTRA_HIST_DIR, "index.json")
+    try:
+        with open(idx_path, encoding="utf-8") as f:
+            idx = json.load(f)
+        if not isinstance(idx, list):
+            idx = []
+    except Exception:
+        idx = []
+    ind = payload.get("indices") or {}
+    k, q = ind.get("kospi") or {}, ind.get("kosdaq") or {}
+    fl = (payload.get("flow") or {}).get("kospi") or {}
+    br = payload.get("ai_briefing") or {}
+    idx = [x for x in idx if x.get("date") != d]
+    idx.append({
+        "date": d, "as_of_time": payload.get("as_of_time"), "updated_at": payload.get("updated_at"),
+        "kospi": k.get("price"), "kospi_pct": k.get("daily_pct"),
+        "kosdaq": q.get("price"), "kosdaq_pct": q.get("daily_pct"),
+        "foreign": fl.get("daily_foreign"), "inst": fl.get("daily_inst"), "retail": fl.get("daily_retail"),
+        "headline": ((br.get("daily") or {}).get("headline") or ""),
+        "brief_src": br.get("source"), "brief_model": br.get("model"),
+    })
+    idx.sort(key=lambda x: x["date"], reverse=True)
+    fm.atomic_write_json(idx_path, idx)
+    log(f"장중 기록 보관: {INTRA_HIST_DIR}/{d}.json (누적 {len(idx)}일)")
 
 
 def in_session(now) -> bool:
@@ -241,6 +275,10 @@ def main() -> int:
                               "source": brief.get("source"), "model": brief.get("model")}
     fm.atomic_write_json(OUT_PATH, payload)
     log(f"intraday.json 갱신 완료 ({today} {hm})")
+    try:
+        archive_intra(payload)
+    except Exception as e:  # 보관 실패가 장중 리포트 갱신을 막지 않도록
+        log(f"장중 기록 보관 실패(생략): {type(e).__name__}: {e}")
     return 0
 
 

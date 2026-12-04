@@ -48,7 +48,7 @@
   .seg.view button { padding: 6px 12px; font-size: 13px; }
   .seg.view button.active { background: var(--ace); color: var(--ace-ink); }
   body.intra .seg.view button.active { background: #c9a24a; color: #1a1406; }
-  body.intra #modeSeg, body.intra .close-only, body.hist #viewSeg { display: none; }
+  body.intra #modeSeg, body.intra .close-only { display: none; }
   .lv-bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin-top: 10px; gap: 2px; }
   .lv-bar span { display: block; height: 100%; }
   .lv-leg { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: 12px; color: var(--text-2); }
@@ -444,20 +444,23 @@
   function getJSON(u) { return fetch(u + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }); }
   var HIST = (location.search.match(/[?&]d=(\d{4}-\d{2}-\d{2})/) || [])[1] || null;  // 관리자: 과거 기록 보기
   function load() {
-    var intraP = HIST ? Promise.resolve(null) : getJSON("./intraday.json").catch(function () { return null; });
-    getJSON(HIST ? "./history/" + HIST + ".json" : "./data.json")
-      .then(function (json) {
-        if (!json || !json.indices) throw new Error("데이터 형식 오류");
-        CLOSE = json;
-        return intraP.then(function (ij) {
-          INTRA = ij && ij.indices ? ij : null;
-          // 평일 장중~16:30 전이고 오늘 장중 리포트가 있으면 장중을 먼저 보여줌
-          var k = kstNow();
-          var hashV = location.hash === "#intra" ? "intra" : location.hash === "#close" ? "close" : null;
-          VIEW = hashV || (INTRA && INTRA.trade_date === k.date && k.dow >= 1 && k.dow <= 5 && k.hm < 1630 && CLOSE.trade_date !== k.date ? "intra" : "close");
-          if (!INTRA) VIEW = "close";
-          render();
-        });
+    // 과거 기록: 마감(history/날짜.json)·장중(history/intra/날짜.json) 중 있는 것만 (한쪽만 있어도 표시)
+    var intraP = getJSON(HIST ? "./history/intra/" + HIST + ".json" : "./intraday.json").catch(function () { return null; });
+    var closeP = HIST ? getJSON("./history/" + HIST + ".json").catch(function () { return null; }) : getJSON("./data.json");
+    Promise.all([closeP, intraP])
+      .then(function (r) {
+        var json = r[0], ij = r[1];
+        CLOSE = json && json.indices ? json : null;
+        INTRA = ij && ij.indices ? ij : null;
+        if (!CLOSE && !INTRA) throw new Error(HIST ? HIST + " 기록 없음" : "데이터 형식 오류");
+        if (!CLOSE && !HIST) throw new Error("데이터 형식 오류");
+        // 평일 장중~16:30 전이고 오늘 장중 리포트가 있으면 장중을 먼저 보여줌
+        var k = kstNow();
+        var hashV = location.hash === "#intra" ? "intra" : location.hash === "#close" ? "close" : null;
+        VIEW = hashV || (!HIST && INTRA && INTRA.trade_date === k.date && k.dow >= 1 && k.dow <= 5 && k.hm < 1630 && CLOSE.trade_date !== k.date ? "intra" : "close");
+        if (!INTRA) VIEW = "close";
+        if (!CLOSE) VIEW = "intra";
+        render();
       })
       .catch(function (err) {
         document.getElementById("meta").textContent = "데이터를 불러오지 못했습니다.";
@@ -470,16 +473,17 @@
     DATA = isIntra() ? INTRA : CLOSE;
     if (!DATA) return;
     document.body.classList.toggle("intra", isIntra());
+    document.body.classList.toggle("hist", !!HIST);
     document.getElementById("ttl").textContent = isIntra() ? "장중 리포트" : "이브닝콜";
     Array.prototype.forEach.call(document.querySelectorAll("#viewSeg button"), function (b) {
       b.classList.toggle("active", b.getAttribute("data-v") === VIEW);
       if (b.getAttribute("data-v") === "intra") b.disabled = !INTRA;
+      if (b.getAttribute("data-v") === "close") b.disabled = !CLOSE;
     });
     if (isIntra()) { S.mode = "daily"; syncMode(); return renderIntra(); }
-    document.body.classList.toggle("hist", !!HIST);
     renderMeta();
     function part(no, title, desc) { return '<div class="part" id="p' + (+no) + '"><span class="no">' + no + '</span><h2>' + title + '</h2><span class="desc">' + desc + '</span></div>'; }
-    var h = HIST ? '<div class="intra-banner hist-banner"><b>과거 기록 · ' + esc(HIST) + '</b> — 그날 마지막 저장본입니다. <a href="./admin.html" style="color:inherit">관리자 페이지로</a> · <a href="./" style="color:inherit">최신 리포트</a></div>' : "";
+    var h = histBanner("마감 리포트");
     h += part("01", "오늘 시장 요약", "지수 → 결론 → 총평 → 파트별 근거 → 대응");
     h += '<div class="grid g-kpi">' + kpiCards() + '</div>';
     var ao = DATA.as_of || {};
@@ -553,10 +557,18 @@
     MV_MKT = b.getAttribute("data-v"); render();
   });
 
+  function histBanner(what) {
+    if (!HIST) return "";
+    var other = isIntra() ? (CLOSE ? ' · <a href="#close" data-view="close" style="color:inherit">그날 마감 리포트</a>' : "")
+                          : (INTRA ? ' · <a href="#intra" data-view="intra" style="color:inherit">그날 장중 리포트</a>' : "");
+    return '<div class="intra-banner hist-banner"><b>과거 기록 · ' + esc(HIST) + ' ' + esc(what) + '</b> — 그날 마지막 저장본입니다' +
+      (isIntra() ? ' (장 마감 전 잠정치)' : '') + '. <a href="./admin.html" style="color:inherit">관리자 페이지로</a> · <a href="./" style="color:inherit">최신 리포트</a>' + other + '</div>';
+  }
   function renderIntra() {
     renderMeta();
     function part(no, title, desc) { return '<div class="part" id="p' + (+no) + '"><span class="no">' + no + '</span><h2>' + title + '</h2><span class="desc">' + desc + '</span></div>'; }
-    var h = '<div class="intra-banner"><b>장중 리포트 · ' + esc(DATA.as_of_time || "") + ' 기준</b> — 장 마감 전 잠정치입니다. 지수·수급·업종은 마감까지 계속 바뀌며, ' +
+    var h = HIST ? histBanner("장중 리포트 · " + (DATA.as_of_time || "") + " 기준") :
+      '<div class="intra-banner"><b>장중 리포트 · ' + esc(DATA.as_of_time || "") + ' 기준</b> — 장 마감 전 잠정치입니다. 지수·수급·업종은 마감까지 계속 바뀌며, ' +
       '마감 기준 정리는 평일 16:30 <a href="#close" data-view="close" style="color:inherit">마감 리포트</a>에서 확인하세요.</div>';
     h += part("01", "장중 시장 요약", "지금까지의 흐름 → 오후장 체크포인트");
     h += '<div class="grid g-kpi">' + kpiCards() + '</div>';
