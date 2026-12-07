@@ -111,11 +111,30 @@
       .catch(function (e) { root.innerHTML = '<div class="card">기록을 불러오지 못했습니다 (' + esc(e.message) + ')</div>'; });
   }
 
+  // ---------- 수집 버전 (fetch_market.py PIPELINE_VER와 같이 관리) ----------
+  // 점검 항목은 그 기능이 있던 버전의 기록에만 적용 (예: 18:05 수급 확정은 v2부터)
+  var VERS = [
+    [1, "11/17", "1일 1회 수집 (18:05 확정 단계 미가동)"],
+    [2, "11/24", "16:30·17:15·18:05 3단계, 18:05 수급 확정"],
+    [3, "12/01", "업종 상승요인"],
+    [4, "12/02", "상·하한가 종목"],
+    [5, "12/04", "장중 리포트 날짜별 보관"],
+    [6, "12/07", "기록에 수집 버전 표시"]
+  ];
+  var VER_NOW = VERS[VERS.length - 1][0], VER_FINAL = 2;
+  function verOf(x) {  // ver 없는 기록은 날짜로 추정 (백필 누락 대비)
+    var v = num(x.ver); if (v != null) return v;
+    var d = x.date || "";
+    return d < "2026-11-24" ? 1 : d < "2026-12-01" ? 2 : d < "2026-12-02" ? 3 : d < "2026-12-04" ? 4 : 5;
+  }
+  function verLabel(v) { var r = VERS.filter(function (z) { return z[0] === v; })[0]; return r ? "v" + v + " (" + r[1] + "~) " + r[2] : "v" + v; }
+  function finalChecked(x) { return verOf(x) >= VER_FINAL; }
+
   // ---------- 점검 규칙 ----------
   function updHM(x) { var m = String(x.updated_at || "").match(/(\d{4}-\d{2}-\d{2}) (\d{2}):(\d{2})/); return m ? { d: m[1], hm: +m[2] * 100 + +m[3] } : null; }
   function issues(x) {
     var out = [];
-    if (x.final === false) out.push(["warn", "수급 미확정"]);
+    if (x.final === false) out.push(finalChecked(x) ? ["warn", "수급 미확정"] : ["mute", "확정 단계 이전"]);
     if (x.stale) out.push(["warn", "이전값 " + x.stale]);
     if (x.brief_src && x.brief_src !== "gemini") out.push(["warn", "규칙 브리핑"]);
     var u = updHM(x);
@@ -128,14 +147,15 @@
     var n = IDX.length;
     if (!n) { root.innerHTML = '<div class="card">아직 누적 기록이 없습니다.</div>'; return; }
     var first = IDX[0], last = IDX[n - 1];
-    var finals = IDX.filter(function (x) { return x.final === true; }).length;
+    var FIN = IDX.filter(finalChecked);
+    var finals = FIN.filter(function (x) { return x.final === true; }).length;
     var gem = IDX.filter(function (x) { return x.brief_src === "gemini"; }).length;
     var kCum = (last.kospi && first.kospi && IDX.length > 1) ? (last.kospi / (first.kospi / (1 + (first.kospi_pct || 0) / 100)) - 1) * 100 : null;
     var h = '<h1><span class="ace">ACE</span> 이브닝콜 <span class="tag">관리자</span></h1>' +
       '<div class="meta">누적 ' + n + '거래일 · ' + esc(first.date) + ' ~ ' + esc(last.date) + ' · <a href="./">공개 대시보드</a> · 이 페이지는 메뉴에 링크되지 않음</div>';
     h += '<div class="kpis">' +
       kpi("누적 거래일", n + '<small> 일</small>') +
-      kpi("수급 확정률", Math.round(finals / n * 100) + '<small>% (' + finals + '/' + n + ')</small>') +
+      kpi("수급 확정률", (FIN.length ? Math.round(finals / FIN.length * 100) : "-") + '<small>% (' + finals + '/' + FIN.length + (FIN.length < n ? ' · v' + VER_FINAL + '~' : '') + ')</small>') +
       kpi("Gemini 브리핑", Math.round(gem / n * 100) + '<small>% (' + gem + '/' + n + ')</small>') +
       kpi("코스피 기간 등락", '<span class="' + cls(kCum) + '">' + pct(kCum) + '</span><small> 첫 기록 전일 대비</small>') + '</div>';
     h += alertsCard();
@@ -154,10 +174,14 @@
       return is.length ? '<li><b>' + esc(x.date) + '</b> · ' + is.map(function (i) { return '<span class="pill ' + i[0] + '">' + esc(i[1]) + '</span>'; }).join(" ") +
         (x.stale_items && x.stale_items.length ? ' <span class="sub">(' + esc(x.stale_items.join(", ")) + ')</span>' : "") + '</li>' : "";
     }).filter(Boolean);
-    var miss = IDX.filter(function (x) { return x.final === false; }).length;
+    var miss = IDX.filter(function (x) { return x.final === false && finalChecked(x); }).length;
+    var old = IDX.filter(function (x) { return !finalChecked(x); });
+    var oldNote = old.length ? '<div class="note">v1 기록 ' + old.length + '일(' + esc(old[0].date.slice(5)) + '~' + esc(old[old.length - 1].date.slice(5)) + ')은 18:05 확정 단계 도입 전이라 수급 확정 점검에서 제외</div>' : "";
+    var verNote = '<details class="note"><summary>수집 버전 · 현재 v' + VER_NOW + '</summary>' +
+      VERS.slice().reverse().map(function (z) { return 'v' + z[0] + ' · ' + z[1] + '~ · ' + esc(z[2]); }).join("<br>") + '</details>';
     var hint = miss ? '<div class="note">수급 미확정이 계속되면 cron-job.org의 \'EC 확정 18:05\' 작업 실행 기록(History)과 설정(POST·헤더·본문 저장 여부)을 확인</div>' : "";
     return '<div class="card"><h2>운영 점검</h2><div class="sub">수집이 덜 된 날 · 최신 순</div>' +
-      (rows.length ? '<ul class="alerts">' + rows.join("") + '</ul>' + hint : '<div class="note">이상 없음</div>') + '</div>';
+      (rows.length ? '<ul class="alerts">' + rows.join("") + '</ul>' + hint : '<div class="note">이상 없음</div>') + oldNote + verNote + '</div>';
   }
 
   // ---------- 누적 수급 (라인) ----------
@@ -253,14 +277,14 @@
           '<td class="hl">' + esc(t.headline || "") + '</td></tr>';
       }
       var is = issues(x);
-      var st = x.final === true ? '<span class="pill ok">확정</span>' : '<span class="pill warn">잠정</span>';
+      var st = x.final === true ? '<span class="pill ok">확정</span>' : finalChecked(x) ? '<span class="pill warn">잠정</span>' : '<span class="pill mute" title="18:05 확정 단계 도입 전 기록">잠정</span>';
       return '<tr><td class="l"><a href="./?d=' + esc(x.date) + '#close" target="_blank" rel="noopener"><b>' + esc(x.date) + '</b></a></td>' + intraCell(x.date) +
         '<td class="' + cls(x.kospi_pct) + '">' + pct(num(x.kospi_pct)) + '</td>' +
         '<td class="' + cls(x.foreign) + '">' + eok(num(x.foreign)) + '</td><td class="' + cls(x.inst) + '">' + eok(num(x.inst)) + '</td><td class="' + cls(x.retail) + '">' + eok(num(x.retail)) + '</td>' +
         '<td>' + st + '</td><td class="l">' + (x.brief_src === "gemini" ? '<span class="pill mute">' + esc((x.brief_model || "gemini").replace("gemini-", "")) + '</span>' : '<span class="pill warn">규칙</span>') +
         (x.verified ? ' <span class="pill ok" title="마감 기사로 지수 종가 교차검증">기사검증</span>' : "") + '</td>' +
         '<td class="flat">' + esc(String(x.updated_at || "").replace(/^\d{4}-/, "").replace(" KST", "")) + '</td>' +
-        '<td class="l">' + is.map(function (i) { return '<span class="pill ' + i[0] + '">' + esc(i[1]) + '</span>'; }).join(" ") + '</td>' +
+        '<td class="l"><span class="pill mute" title="' + esc(verLabel(verOf(x))) + '">v' + verOf(x) + '</span> ' + is.map(function (i) { return '<span class="pill ' + i[0] + '">' + esc(i[1]) + '</span>'; }).join(" ") + '</td>' +
         '<td class="hl">' + esc(x.headline || "") + '</td></tr>';
     }).join("");
     return '<div class="card"><h2>일자별 기록</h2><div class="sub">날짜를 누르면 그날 마감 리포트, 장중 시각을 누르면 그날 장중 리포트를 새 창으로 · 수급은 코스피 기준</div>' +

@@ -113,6 +113,16 @@ def eok(v) -> float:
 # ---------------------------------------------------------------------------
 HISTORY_DIR = "history"
 
+# 수집 버전 - 수집 방식·점검 기준이 바뀌면 1 올리고 admin.html의 VERS 표에도 한 줄 추가.
+# 관리자 '운영 점검'은 기록의 ver를 보고 그 버전에 있던 기능만 점검함 (예: 18:05 확정은 2부터).
+#  1 (11/17) 1일 1회 수집 - 18:05 확정 단계가 실제로 돌지 않음
+#  2 (11/24) cron-job.org 16:30·17:15·18:05 3단계, 18:05 수급 확정
+#  3 (12/01) 업종 상승요인
+#  4 (12/02) 상·하한가 종목
+#  5 (12/04) 장중 리포트 날짜별 보관
+#  6 (12/07) 기록에 수집 버전(ver) 표시
+PIPELINE_VER = 6
+
 
 def archive(payload: dict):
     """history/YYYY-MM-DD.json 에 그날 최종본 보관 + history/index.json 목록 갱신 (같은 날은 덮어씀)."""
@@ -137,6 +147,7 @@ def archive(payload: dict):
         "headline": ((payload.get("ai_briefing") or {}).get("daily") or {}).get("headline", ""),
         "final": payload["data_quality"].get("final"),
         "updated_at": payload["updated_at"],
+        "ver": payload["data_quality"].get("ver", PIPELINE_VER),
         **admin_summary(payload),
     })
     idx.sort(key=lambda x: x["date"], reverse=True)
@@ -2094,6 +2105,7 @@ def main() -> int:
         "is_today": trade_date == now_kst().strftime("%Y-%m-%d"),
         "news_post_close": int(post_close),
         "final": bool(is_final_time),
+        "ver": PIPELINE_VER,
     }
     hm = now.strftime("%H:%M")
     sox = indices.get("sox", {})

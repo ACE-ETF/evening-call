@@ -55,6 +55,7 @@ def archive_intra(payload: dict):
         "foreign": fl.get("daily_foreign"), "inst": fl.get("daily_inst"), "retail": fl.get("daily_retail"),
         "headline": ((br.get("daily") or {}).get("headline") or ""),
         "brief_src": br.get("source"), "brief_model": br.get("model"),
+        "ver": (payload.get("data_quality") or {}).get("ver"),
     })
     idx.sort(key=lambda x: x["date"], reverse=True)
     fm.atomic_write_json(idx_path, idx)
@@ -253,7 +254,7 @@ def main() -> int:
         "leverage": guarded("레버리지", lambda: fm.build_leverage(rows), {}) if rows else {},
         "themes": {"daily": [{key: t.get(key) for key in ("theme", "bench", "bundle", "count", "ace_count", "ace", "others", "aum_total")} for t in themes]},
         "news": news,
-        "data_quality": {"final": False, "is_today": True, "intraday": True, "stale_items": []},
+        "data_quality": {"final": False, "is_today": True, "intraday": True, "stale_items": [], "ver": fm.PIPELINE_VER},
         "as_of": {
             "index": f"한국거래소 {today} {hm} 현재 (장중 잠정)",
             "fx": f"원/달러 {hm} 수집 (FinanceDataReader)",
