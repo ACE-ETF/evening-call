@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-07",
+    "as_of_time": "11:30",
+    "updated_at": "2026-12-07 11:30 KST",
+    "kospi": 5281.41,
+    "kospi_pct": 0.76,
+    "kosdaq": 713.69,
+    "kosdaq_pct": 0.32,
+    "foreign": -5440,
+    "inst": 1895,
+    "retail": 299,
+    "headline": "코스피 5280선 회복 속 업종별 혼조세 전개",
+    "brief_src": "gemini",
+    "brief_model": "gemini-3.5-flash-lite",
+    "ver": 6
+  },
+  {
     "date": "2026-12-04",
     "as_of_time": "11:30",
     "updated_at": "2026-12-04 11:30 KST",
