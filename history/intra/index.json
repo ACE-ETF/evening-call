@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-09",
+    "as_of_time": "11:30",
+    "updated_at": "2026-12-09 11:30 KST",
+    "kospi": 5290.0,
+    "kospi_pct": -0.72,
+    "kosdaq": 734.83,
+    "kosdaq_pct": 0.73,
+    "foreign": -3996,
+    "inst": -2724,
+    "retail": 3195,
+    "headline": "코스피 약보합 및 코스닥 반등 강보합 흐름",
+    "brief_src": "gemini",
+    "brief_model": "gemini-3.5-flash-lite",
+    "ver": 6
+  },
+  {
     "date": "2026-12-08",
     "as_of_time": "11:30",
     "updated_at": "2026-12-08 11:30 KST",
