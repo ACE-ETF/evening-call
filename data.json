@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10 16:35 KST",
+  "updated_at": "2026-12-10 17:16 KST",
   "trade_date": "2026-12-10",
   "indices": {
     "kospi": {
@@ -89,7 +89,8 @@
           "d": "12-10",
           "c": 5351.09
         }
-      ]
+      ],
+      "verified": "news"
     },
     "kosdaq": {
       "price": 733.78,
@@ -178,12 +179,13 @@
           "d": "12-10",
           "c": 733.78
         }
-      ]
+      ],
+      "verified": "news"
     },
     "usdkrw": {
-      "price": 1320.08,
-      "daily_pct": 0.21,
-      "weekly_pct": -0.41,
+      "price": 1320.68,
+      "daily_pct": 0.26,
+      "weekly_pct": -0.37,
       "date": "2026-12-10",
       "stale": false,
       "series": [
@@ -265,7 +267,7 @@
         },
         {
           "d": "12-10",
-          "c": 1320.08
+          "c": 1320.68
         }
       ]
     },
@@ -490,15 +492,15 @@
             }
           ],
           "why": {
-            "text": "특정 종목 쏠림 없는 업종 전반 강세",
+            "text": "AI 데이터센터 확대 및 보안 성장 기대",
             "basis": "news",
             "rule": "특정 종목 쏠림 없이 업종 전반 강세",
             "refs": [
               {
-                "title": "오후 이슈 [SI] : 아이티센글로벌, 오파스넷, 삼성에스디에스, 신세계 I&C, LG씨엔에스",
-                "source": "파이낸셜뉴스",
-                "link": "https://www.fnnews.com/news/202612101626434526",
-                "published": "12-10 16:26"
+                "title": "삼성에스디에스 | AI 데이터센터 800MW 확대, 보안·클라우드가 2027년 성장 견인",
+                "source": "네이버 프리미엄콘텐츠",
+                "link": "https://contents.premium.naver.com/bilanxlyc/curiousir/contents/261210165818682ji",
+                "published": "12-10 16:58"
               }
             ]
           }
@@ -1578,15 +1580,15 @@
             }
           ],
           "why": {
-            "text": "대기업 로봇 공급망 경쟁 속 기대감",
+            "text": "대기업 로봇 공급망 경쟁 속 삼현 급등",
             "basis": "news",
             "rule": "삼현 단독 견인 · 기여 +5.7%p",
             "refs": [
               {
-                "title": "[특징주] 삼현, 대기업 로봇 공급망 경쟁 속 장중 8만2100원 역대 최고가 경신",
-                "source": "와이드경제",
-                "link": "https://www.widedaily.com/news/articleView.html?idxno=306082",
-                "published": "12-10 10:54"
+                "title": "[마감분석] 삼현, 전 거래일 대비 24.70% 급등하며 83,300원 마감",
+                "source": "재경일보",
+                "link": "https://news.jkn.co.kr/post/1156378",
+                "published": "12-10 15:47"
               }
             ]
           }
@@ -1616,15 +1618,15 @@
             }
           ],
           "why": {
-            "text": "전자결제 테마 전반의 강세 흐름",
+            "text": "전자결제 테마 강세 속 한국정보통신 상승",
             "basis": "news",
             "rule": "한국정보통신 단독 견인 · 기여 +5.0%p",
             "refs": [
               {
-                "title": "[특징주] 전자결제 관련주 전반적 강세…한국정보통신 17%↑ NHN KCP 9%↑",
-                "source": "CBC뉴스",
-                "link": "https://www.cbci.co.kr/news/articleView.html?idxno=635111",
-                "published": "12-10 11:32"
+                "title": "[마감분석] 한국정보통신 16.70% 급등… 11,250원에 마감",
+                "source": "재경일보",
+                "link": "https://news.jkn.co.kr/post/1156386",
+                "published": "12-10 15:49"
               }
             ]
           }
@@ -1654,15 +1656,15 @@
             }
           ],
           "why": {
-            "text": "외국인 및 기관 동시 순매수 유입",
+            "text": "외국인과 기관 동시 순매수 유입",
             "basis": "news",
             "rule": "특정 종목 쏠림 없이 업종 전반 강세",
             "refs": [
               {
-                "title": "[장중수급포착] 안랩, 외국인/기관 동시 순매수… 주가 +4.24%",
-                "source": "뉴스핌",
-                "link": "https://www.newspim.com/news/view/20261210000545",
-                "published": "12-10 10:17"
+                "title": "[마감분석] 안랩, 10.45% 급등하며 21만 3500원에 거래 마감",
+                "source": "재경일보",
+                "link": "https://news.jkn.co.kr/post/1156396",
+                "published": "12-10 15:50"
               }
             ]
           }
@@ -1692,15 +1694,15 @@
             }
           ],
           "why": {
-            "text": "대한광통신 정적 VI 발동 등 급등",
+            "text": "코스닥150 편입 앞두고 기관 매수 집중",
             "basis": "news",
             "rule": "특정 종목 쏠림 없이 업종 전반 강세",
             "refs": [
               {
-                "title": "[속보] 대한광통신 주가 12% 급등…정적 VI 발동",
-                "source": "CBC뉴스",
-                "link": "https://www.cbci.co.kr/news/articleView.html?idxno=635183",
-                "published": "12-10 14:08"
+                "title": "[특징주]대한광통신, 코스닥150 편입 앞두고 기관 순매수 1위에 9.82% 상승",
+                "source": "남도일보",
+                "link": "https://news.google.com/articles/CBMibEFVX3lxTE9mSndISUFZNFZicV9oMFVGM1Z3Z0RvV0hXVllzb0Q4NXNMTVA0dEVrUGNJUExJMUZNdWdKeEY4azc2LXRPZ3A2bEp5bDVvamdVUWdJSnRtUjhSZG15TGRGZml6R3NIOGd6aE0zetIBcEFVX3lxTE9NemNBTG1xY2lRYTVYRndZVmhyVTFnbVljNUNWMFJCam1zTW5wMk9JTGhya2t3dWpEVXlnYU1CUW9yU0dEaDZsLWFKU0xvbEtINE82YXc0TjA3NWFEMm5qdEExNXRnMFNQOW5rS1ZSX20?oc=5",
+                "published": "12-10 16:36"
               }
             ]
           }
@@ -17292,59 +17294,59 @@
   "news": {
     "items": [
       {
-        "title": "美 반도체주 훈풍에 코스피 1.7% 상승…5300선 회복 [MTN 마감시황]",
-        "source": "MTN 머니투데이방송",
-        "link": "https://news.mtn.co.kr/article/2026121016282394691",
-        "published": "12-10 16:28",
+        "title": "반도체주가 끌어올린 코스피 5,351…외국인은 닷새째 순매도",
+        "source": "리드경제",
+        "link": "https://www.leadeconomy.co.kr/news/articleView.html?idxno=11870",
+        "published": "12-10 17:02",
         "id": 1
       },
       {
-        "title": "[클로징 벨] 코스피 1.71% 반등…5,300선 회복",
-        "source": "https://www.standingout.kr/",
-        "link": "https://www.standingout.kr/news/articleView.html?idxno=2137",
-        "published": "12-10 16:16",
+        "title": "[마감시황] 코스피 5351.09…LG이노텍 8.13%↑",
+        "source": "자본시장뉴스",
+        "link": "https://www.jabon.co.kr/news/articleView.html?idxno=9924",
+        "published": "12-10 16:55",
         "id": 2
       },
       {
-        "title": "코스피, 반도체주 강세에 5350선 상승 마감···장중 상승폭은 축소",
-        "source": "스마트비즈",
-        "link": "https://www.smartbizn.com/news/articleView.html?idxno=162154",
-        "published": "12-10 16:16",
+        "title": "개미·외인 '팔자'에도…코스피 5350선 상승 마감 [시황]",
+        "source": "데일리안",
+        "link": "https://www.dailian.co.kr/news/view/1725869/%EA%B0%9C%EB%AF%B8%EC%99%B8%EC%9D%B8-%ED%8C%94%EC%9E%90%EC%97%90%EB%8F%84%EC%BD%94%EC%8A%A4%ED%94%BC-5350%EC%84%A0-%EC%83%81-2026",
+        "published": "12-10 16:52",
         "id": 3
       },
       {
-        "title": "코스피, 반도체주 강세에 1.71% 올라 5350선 회복...삼성전자·SK하이닉스 동반 상승",
-        "source": "핀포인트뉴스",
-        "link": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=513027",
-        "published": "12-10 16:15",
+        "title": "[마감시황]코스피, 5,300선 웃돌며 1.71% 상승…5,351.09 마감",
+        "source": "남도일보",
+        "link": "https://news.google.com/articles/CBMibEFVX3lxTE40T3JFZk1ZOHBVdU5QXzlfekFxWVJ3cXlYeG9Wek5QUWRneHpTNUM3cnZOajNkZ2RURXVRU1M4aDlrRzJVQjhBQkRVYmhUeTFjUktpWjE0NDk4OGJuOTJYM2R2QWs1MFJFbmtNOdIBcEFVX3lxTFBWY3NWa0EyWnBSa2RERXJFYkt1UHlzcG1uMkFmYlYzZmJiLXRUMGRFbWI0akx4SUZJMk1xN1o3Q2lCNjZQd3lPVkRuWm0xVXQwbzhncXVWaTBkbTI1ZWNfYWtkMnVVVjNsWjM0bWZJVTM?oc=5",
+        "published": "12-10 16:50",
         "id": 4
       },
       {
-        "title": "[마감시황] “최악은 피했다”…한고비 넘긴 FOMC·엔비디아 분기 보고서에 코스피 상승",
-        "source": "한국경제",
-        "link": "https://www.hankyung.com/article/202612101926i",
-        "published": "12-10 16:12",
+        "title": "[KDF 시황] 코스피, 미 반도체주 강세에 1.71% 올라 5351.09 마감… 외국인 5일째 순매도",
+        "source": "한국면세뉴스",
+        "link": "https://www.kdfnews.com/news/articleView.html?idxno=192111",
+        "published": "12-10 16:47",
         "id": 5
       },
       {
-        "title": "[마감] 코스피, 美 반도체 훈풍에 5400선 회복… 삼전닉스 반등",
-        "source": "IT조선",
-        "link": "https://it.chosun.com/news/articleView.html?idxno=3000000003077",
-        "published": "12-10 16:10",
+        "title": "코스피, 미국 금리 인상 소화하며 5351 마감",
+        "source": "더리포트",
+        "link": "https://www.thereport.co.kr/news/articleView.html?idxno=94260",
+        "published": "12-10 16:45",
         "id": 6
       },
       {
-        "title": "코스피, 반도체 강세에 1.71% 반등…5400선 내주고 5351 마감",
-        "source": "포커스타임즈",
-        "link": "https://focustimes.co.kr/View.aspx?No=4352568",
-        "published": "12-10 16:05",
+        "title": "美 반도체 훈풍에 코스피 5,350선 회복…외국인은 5일째 매도",
+        "source": "M이코노미뉴스",
+        "link": "https://www.m-economynews.com/news/article.html?no=74261",
+        "published": "12-10 16:43",
         "id": 7
       },
       {
-        "title": "코스피, 美 반도체 강세에 1.7% 반등 마감",
-        "source": "서울경제TV",
-        "link": "https://www.sentv.co.kr/article/view/sentv202612100227",
-        "published": "12-10 16:05",
+        "title": "[마감시황] 美 반도체 훈풍에 코스피 하루 만에 반등…5300선 회복",
+        "source": "신아일보",
+        "link": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5093827",
+        "published": "12-10 16:32",
         "id": 8
       }
     ],
@@ -18008,8 +18010,8 @@
     "ver": 6
   },
   "as_of": {
-    "collected": "2026-12-10 16:31 KST",
-    "index": "한국거래소 2026-12-10 종가",
+    "collected": "2026-12-10 17:15 KST",
+    "index": "한국거래소 2026-12-10 종가 · 마감 기사 교차검증",
     "flow": "한국거래소 투자자별 매매 · 16:31 수집 · 잠정치 (시간외 거래 18:00까지 변동, 18:05 확정)",
     "breadth": "한국거래소 2026-12-10 종가 기준 종목 등락",
     "sector": "한국거래소 업종지수 2026-12-10 종가 · 업종 수급 16:31 수집",
@@ -18018,216 +18020,223 @@
     "fx": "원/달러 2026-12-10 기준 (FinanceDataReader)",
     "sox": "필라델피아 반도체 2026-12-09 미국장 종가",
     "spotlight": "오늘의 지표: 해외 지표는 국내 기준일 전날 종가, 닛케이는 당일 · 평소(직전 20일 변동폭) 대비 가장 이례적인 지표 선정",
-    "news": "구글 뉴스 2026-12-10 08:00 ~ 16:31",
-    "briefing": "gemini-3.5-flash-lite · 16:31 작성"
+    "news": "구글 뉴스 2026-12-10 08:00 ~ 17:15",
+    "briefing": "gemini-3.5-flash-lite · 17:15 작성"
   },
   "ai_briefing": {
     "daily": {
-      "headline": "미국 반도체 훈풍과 FOMC 불확실성 완화로 코스피 1.71% 상승",
+      "headline": "미 반도체 훈풍과 기관 매수에 코스피 5350선 반등",
       "summary": [
-        "미국 반도체주 강세와 FOMC 고비 통과로 코스피 5351.09pt 마감",
-        "개인과 외국인의 순매도 속 기관 매수세 유입",
-        "반도체 대형주 중심의 수급 유입 지속 여부 점검"
+        "필라델피아 반도체지수 급등 영향으로 전기전자 대형주가 이끌며 코스피 1.71% 상승",
+        "외국인과 개인이 매도 우위를 보인 반면 기관은 순매수 기록",
+        "반도체주 주도 반등세 지속 여부와 외국인 수급 변화 점검"
       ],
       "sections": [
         {
           "key": "market",
           "title": "지수·매크로",
-          "gist": "반도체 훈풍 속 지수 동반 반등",
+          "gist": "미 반도체 훈풍에 코스피 하루 만에 반등",
           "items": [
             {
               "k": "코스피",
-              "v": "5351.09pt +1.71% 상승"
+              "v": "5351.09pt, +1.71% 상승 마감"
             },
             {
               "k": "코스닥",
-              "v": "733.78pt +1.26% 상승"
+              "v": "733.78pt, +1.26% 상승 마감"
             },
             {
               "k": "원달러",
-              "v": "1320.08원 +0.21% 상승"
+              "v": "1320.68원, +0.26% 상승"
+            },
+            {
+              "k": "시장폭",
+              "v": "코스피 상승 431종목 대 하락 426종목"
             }
           ]
         },
         {
           "key": "flow",
           "title": "수급",
-          "gist": "기관 순매수 전환 및 외국인 매도",
+          "gist": "기관 홀로 순매수 속 반도체 수급 이탈 지속",
           "items": [
             {
               "k": "외국인",
-              "v": "코스피 -4,383억 원 순매도"
+              "v": "코스피 -4,383억 원 순매도, 5일째 매도"
             },
             {
               "k": "기관",
-              "v": "코스피 1,733억 원 순매수"
+              "v": "코스피 +1,733억 원 순매수"
             },
             {
               "k": "개인",
               "v": "코스피 -6,849억 원 순매도"
+            },
+            {
+              "k": "전기전자",
+              "v": "외국인 매도 집중, 기관 매수 유입"
             }
           ]
         },
         {
           "key": "sector",
           "title": "업종",
-          "gist": "전기전자 및 IT서비스 강세",
+          "gist": "전기전자와 IT 서비스 중심 강세",
           "items": [
             {
               "k": "전기전자",
-              "v": "SK하이닉스 및 삼성전자 주도 +2.77% 상승"
-            },
-            {
-              "k": "의료정밀",
-              "v": "케이씨텍 중심의 상승세로 +2.72% 기록"
+              "v": "+2.77% 상승, SK하이닉스·삼성전자 주도"
             },
             {
               "k": "IT서비스",
-              "v": "삼성에스디에스 강세에 +2.57% 상승"
+              "v": "+2.57% 상승, 삼성에스디에스 견인"
+            },
+            {
+              "k": "부동산",
+              "v": "-1.81% 하락, 리츠 중심 부진"
             }
           ]
         },
         {
           "key": "stock",
           "title": "종목",
-          "gist": "대형 반도체주 중심 매수 집중",
+          "gist": "대형 반도체주와 주요 IT 종목 매수 우위",
           "items": [
             {
               "k": "SK하이닉스",
-              "v": "외국인 매도 속 기관 중심 수급 유입"
+              "v": "기관 순매수 및 주가 +3.17% 상승"
             },
             {
               "k": "삼성전자",
-              "v": "주가 2.47% 상승하며 지수 견인"
+              "v": "주가 +2.47% 상승 마감"
             },
             {
-              "k": "삼성SDI",
-              "v": "외국인 주요 순매수 종목 등극"
+              "k": "삼성에스디에스",
+              "v": "+5.76% 상승, 기관 매수 유입"
             }
           ]
         },
         {
           "key": "issue",
           "title": "이슈·뉴스",
-          "gist": "미국 반도체 강세와 FOMC 통과",
+          "gist": "미 반도체 훈풍과 AI 인프라 기대감 반영",
           "items": [
             {
               "k": "반도체 훈풍",
-              "v": "필라델피아 반도체지수 급등 영향 반영 [1]"
+              "v": "미국 반도체주 강세 영향으로 코스피 반등 [5]"
             },
             {
-              "k": "FOMC",
-              "v": "최악의 국면 통과하며 투자심리 회복 [5]"
+              "k": "외인 매도",
+              "v": "외국인 순매도 지속 속 지수 상승 [1]"
             },
             {
-              "k": "지수 회복",
-              "v": "코스피 5300선 및 5400선 공방 [6]"
+              "k": "AI 데이터",
+              "v": "삼성에스디에스 AI 데이터센터 확대 기대 [10]"
             }
           ]
         },
         {
           "key": "ace",
           "title": "ACE ETF",
-          "gist": "ACE 반도체 및 로봇 상품 선방",
+          "gist": "반도체 및 로봇 테마 중심 ACE 상품 선방",
           "items": [
-            {
-              "k": "ACE로봇",
-              "v": "ACE K휴머노이드로봇산업TOP2+ +4.83% 강세"
-            },
             {
               "k": "ACE반도체",
               "v": "ACE 글로벌AI맞춤형반도체 +3.77% 상승"
             },
             {
-              "k": "ACE커버드콜",
-              "v": "ACE 미국반도체데일리타겟커버드콜 +5.07% 기록"
+              "k": "ACE로봇",
+              "v": "ACE K휴머노이드로봇산업TOP2+ +4.83% 상승"
+            },
+            {
+              "k": "ACE레버리지",
+              "v": "ACE SK하이닉스단일종목레버리지 +5.62% 상승"
             }
           ]
         }
       ],
       "strategy": [
-        "미국 반도체지수 반등의 국내 장 지속성 확인",
-        "외국인 수급의 이탈 진정 여부 점검",
-        "대형주 중심의 순환매 대응"
+        "외국인 순매도 추세 속 전기전자 주도주의 추가 상승 모멘텀 점검",
+        "기관 수급 유입 업종 중심의 선별적 대응"
       ]
     },
     "weekly": {
-      "headline": "주간 누적 지수 하락 속 반도체 중심 변동성 지속",
+      "headline": "주간 누적 지수 하락 속 반도체 수급 공방 전개",
       "summary": [
-        "주간 단위 코스피 -3.03% 하락 및 약세 압력 지속",
-        "외국인 주간 기준 대규모 코스피 순매도 기록",
-        "업종별 차별화 장세 속 방어적 포트폴리오 점검"
+        "최근 5거래일간 코스피 -3.03% 하락하며 변동성 확대",
+        "외국인 누적 매도세 지속 속 기관과 개인의 수급 분산",
+        "업종별 차별화 장세 속 주도주 수급 변화 주시"
       ],
       "sections": [
         {
           "key": "market",
           "title": "지수·매크로",
-          "gist": "주간 지수 조정 압력 지속",
+          "gist": "코스피 주간 누적 하락세 기록",
           "items": [
             {
-              "k": "코스피주간",
-              "v": "-3.03% 하락 누적"
+              "k": "코스피",
+              "v": "주간 누적 -3.03% 하락"
             },
             {
-              "k": "코스닥주간",
-              "v": "-2.96% 하락 누적"
+              "k": "코스닥",
+              "v": "주간 누적 -2.96% 하락"
             },
             {
-              "k": "원달러주간",
-              "v": "-0.41% 하락 마감"
+              "k": "원달러",
+              "v": "주간 누적 -0.37% 하락"
             }
           ]
         },
         {
           "key": "flow",
           "title": "수급",
-          "gist": "외국인 주간 대규모 순매도",
+          "gist": "외국인 주간 대규모 순매도 지속",
           "items": [
             {
-              "k": "외국인주간",
-              "v": "코스피 -40,138억 원 순매도"
+              "k": "외국인",
+              "v": "코스피 주간 -40,138억 원 순매도"
             },
             {
-              "k": "기관주간",
-              "v": "코스피 3,495억 원 순매수"
+              "k": "기관",
+              "v": "코스피 주간 +3,495억 원 순매수"
             },
             {
-              "k": "개인주간",
-              "v": "코스피 -9,964억 원 순매도"
+              "k": "개인",
+              "v": "코스피 주간 -9,964억 원 순매도"
             }
           ]
         },
         {
           "key": "sector",
           "title": "업종",
-          "gist": "IT서비스 및 제약 주간 상승",
+          "gist": "IT 서비스 및 제약 업종 주간 선방",
           "items": [
             {
               "k": "IT서비스",
-              "v": "주간 +5.26% 상승세 기록"
+              "v": "주간 +5.26% 상승"
             },
             {
-              "k": "제약주간",
-              "v": "바이오 종목 중심 +5.23% 상승"
+              "k": "제약",
+              "v": "주간 +5.23% 상승"
             },
             {
-              "k": "전기전자주간",
-              "v": "-5.79% 하락세 시현"
+              "k": "기계장비",
+              "v": "주간 -6.59% 하락"
             }
           ]
         },
         {
           "key": "stock",
           "title": "종목",
-          "gist": "주간 주요 대형주 수급 이탈",
+          "gist": "대형주 중심 수급 이탈과 방어주 매수",
           "items": [
             {
               "k": "SK하이닉스",
-              "v": "주간 외국인 및 기관 동반 순매도"
+              "v": "주간 외국인·기관 동반 매도 집중"
             },
             {
-              "k": "삼성전자",
-              "v": "주간 개인 순매수 집중"
+              "k": "삼성에스디에스",
+              "v": "주간 기관 순매수 유입"
             },
             {
               "k": "셀트리온",
@@ -18238,46 +18247,41 @@
         {
           "key": "issue",
           "title": "이슈·뉴스",
-          "gist": "글로벌 증시 변동성 및 실적 우려",
+          "gist": "글로벌 반도체 지수 조정 여파 반영",
           "items": [
             {
-              "k": "글로벌이슈",
-              "v": "미국 반도체주 주간 조정 반영"
+              "k": "지수 조정",
+              "v": "필라델피아 반도체 주간 하락 영향 반영"
             },
             {
-              "k": "수급변동",
-              "v": "대형주 중심 외국인 매물 출하"
-            },
-            {
-              "k": "금리동향",
-              "v": "미국 10년물 금리 하락 안정세"
+              "k": "수급 이탈",
+              "v": "외국인 중심 전기전자 매도 지속"
             }
           ]
         },
         {
           "key": "ace",
           "title": "ACE ETF",
-          "gist": "주간 금 및 방산 테마 방어력 우수",
+          "gist": "주간 금 및 방산 테마 ACE 상품 상대적 우위",
           "items": [
             {
               "k": "ACE금현물",
-              "v": "주간 +3.43% 상승하며 안전자산 부각"
+              "v": "주간 +3.43% 상승"
             },
             {
               "k": "ACE유럽방산",
-              "v": "ACE 유럽방산TOP10 +6.08% 강세"
+              "v": "주간 +6.08% 상승"
             },
             {
-              "k": "ACE포스코",
-              "v": "ACE 포스코그룹포커스 +5.93% 상승"
+              "k": "ACE반도체",
+              "v": "주간 반도체 관련 상품 하락세 기록"
             }
           ]
         }
       ],
       "strategy": [
-        "주간 단위 낙폭 과대 업종 저가 매수 심리 점검",
-        "미국 매크로 지표 발표에 따른 환율 변동성 주시",
-        "방어주 및 금 등 안전자산 분산 투자 고려"
+        "주간 누적 하락에 따른 기술적 반등 강도 확인",
+        "외국인 수급 개선 여부 및 주도 업종 재편 모니터링"
       ]
     },
     "ace_picks": [
@@ -18291,7 +18295,7 @@
         "value": 87,
         "aum": 3156,
         "theme": "반도체",
-        "point": "반도체 대형주 반등 속 상대적 강세"
+        "point": "반도체 대형주 반등 속 상대적 성과"
       },
       {
         "code": "411060",
@@ -18303,7 +18307,7 @@
         "value": 112,
         "aum": 33435,
         "theme": "금·원자재",
-        "point": "원자재 시장 흐름 반영한 금현물 상승"
+        "point": "금 현물 가격 상승 연동 자산 방어"
       },
       {
         "code": "0177X0",
@@ -18315,31 +18319,31 @@
         "value": 115,
         "aum": 1093,
         "theme": "AI·소프트웨어",
-        "point": "로봇 테마 강세 속 우수 수익률 기록"
+        "point": "로봇 테마 강세 추종 성장 상품"
       },
       {
-        "code": "105190",
-        "name": "ACE 200",
-        "d1": 2.16,
-        "w1": -3.6,
-        "m1": -0.39,
-        "price": 84015,
-        "value": 558,
-        "aum": 14283,
-        "theme": "국내 대표지수",
-        "point": "국내 대표지수 추종에 따른 반등 흐름"
+        "code": "483320",
+        "name": "ACE 엔비디아밸류체인액티브",
+        "d1": 4.37,
+        "w1": -8.39,
+        "m1": -12.21,
+        "price": 16110,
+        "value": 35,
+        "aum": 1893,
+        "theme": "미국 빅테크·성장",
+        "point": "엔비디아 밸류체인 관련 모멘텀"
       },
       {
-        "code": "487340",
-        "name": "ACE 머니마켓액티브",
-        "d1": 0.03,
-        "w1": 0.08,
-        "m1": -3.9,
-        "price": 102505,
-        "value": 10,
-        "aum": 11841,
-        "theme": "파킹·단기금리",
-        "point": "변동성 국면 대비 파킹 및 단기금리 수요"
+        "code": "476760",
+        "name": "ACE 미국30년국채액티브",
+        "d1": 0.83,
+        "w1": 1.44,
+        "m1": -0.53,
+        "price": 8465,
+        "value": 70,
+        "aum": 4580,
+        "theme": "채권",
+        "point": "금리 하락 반영 국채 자산"
       }
     ],
     "source": "gemini",
