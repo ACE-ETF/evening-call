@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-11",
+    "as_of_time": "09:32",
+    "updated_at": "2026-12-11 09:32 KST",
+    "kospi": 5112.25,
+    "kospi_pct": -4.46,
+    "kosdaq": 703.09,
+    "kosdaq_pct": -4.18,
+    "foreign": -5616,
+    "inst": -2391,
+    "retail": 6974,
+    "headline": "코스피·코스닥 동반 급락 속 매도 사이드카 발동",
+    "brief_src": "gemini",
+    "brief_model": "gemini-3.5-flash-lite",
+    "ver": 6
+  },
+  {
     "date": "2026-12-10",
     "as_of_time": "11:31",
     "updated_at": "2026-12-10 11:31 KST",
