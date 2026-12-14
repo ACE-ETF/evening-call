@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-14",
+    "as_of_time": "11:31",
+    "updated_at": "2026-12-14 11:31 KST",
+    "kospi": 5131.13,
+    "kospi_pct": 1.32,
+    "kosdaq": 730.02,
+    "kosdaq_pct": 3.13,
+    "foreign": -3909,
+    "inst": 3126,
+    "retail": -2205,
+    "headline": "코스피 외국인 매도에도 기관 매수 유입 속 5100선 회복",
+    "brief_src": "gemini",
+    "brief_model": "gemini-3.5-flash-lite",
+    "ver": 6
+  },
+  {
     "date": "2026-12-11",
     "as_of_time": "11:45",
     "updated_at": "2026-12-11 11:45 KST",
