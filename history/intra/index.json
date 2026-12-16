@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-16",
+    "as_of_time": "12:05",
+    "updated_at": "2026-12-16 12:05 KST",
+    "kospi": 5004.81,
+    "kospi_pct": -0.1,
+    "kosdaq": 732.23,
+    "kosdaq_pct": -1.12,
+    "foreign": -8336,
+    "inst": 952,
+    "retail": 2192,
+    "headline": "코스피 5000선 회복하며 강보합세",
+    "brief_src": "gemini",
+    "brief_model": "gemini-3.5-flash-lite",
+    "ver": 6
+  },
+  {
     "date": "2026-12-15",
     "as_of_time": "14:02",
     "updated_at": "2026-12-15 14:02 KST",
