@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-17",
+    "as_of_time": "11:30",
+    "updated_at": "2026-12-17 11:30 KST",
+    "kospi": 5145.58,
+    "kospi_pct": 2.1,
+    "kosdaq": 742.25,
+    "kosdaq_pct": 1.33,
+    "foreign": -3482,
+    "inst": 4609,
+    "retail": -1285,
+    "headline": "미국 반도체주 훈풍과 기관 매수세 유입에 코스피 5,100선 회복",
+    "brief_src": "gemini",
+    "brief_model": "gemini-3.5-flash-lite",
+    "ver": 6
+  },
+  {
     "date": "2026-12-16",
     "as_of_time": "13:25",
     "updated_at": "2026-12-16 13:25 KST",
