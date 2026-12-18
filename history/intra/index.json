@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-18",
+    "as_of_time": "11:30",
+    "updated_at": "2026-12-18 11:30 KST",
+    "kospi": 5166.3,
+    "kospi_pct": 0.25,
+    "kosdaq": 751.84,
+    "kosdaq_pct": 1.13,
+    "foreign": -2579,
+    "inst": 2208,
+    "retail": 62,
+    "headline": "코스피 외국인 매도에 상승 폭 축소",
+    "brief_src": "gemini",
+    "brief_model": "gemini-3.5-flash-lite",
+    "ver": 6
+  },
+  {
     "date": "2026-12-17",
     "as_of_time": "11:30",
     "updated_at": "2026-12-17 11:30 KST",
